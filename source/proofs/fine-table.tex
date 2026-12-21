@@ -1,0 +1,375 @@
+\section{The exponential moment of the intersection table}\label{app:fine-table}
+
+Suppose now that $s>q\log^2 q$, so $\mu=s/q>\log^2 q$. We use just one ordered profile
+\[
+    s_i\in\{\lfloor s\rfloor,\lceil s\rceil\},\qquad \sum_{i=1}^q s_i=n.
+\]
+Let $\sigma,\tau$ be independent uniform maps with this profile. Put
+\[
+    U_{ij}=|\sigma^{-1}(i)\cap\tau^{-1}(j)|,\qquad
+    V=\sum_{ij}(U_{ij}-\mu)^2,\qquad T_0=3s/(\log q).
+\]
+As in~\cite[Lemma 2.5 and Proposition 2.6]{CIKZ}, the exponential moment of $V$ compensates for the greater probability of joint properness when the classes overlap. When the entries are small, even the constraints on their row and column sums affect this compensation. For partial matches the leading exponent is at most $-s$, so an additive error $o(s)$ in the exponent suffices.
+
+\subsection{Two estimates for fixed margins}\label{sec:01-Colourability-threshold-15-quantiles-tables}
+
+Put $h=6\sqrt{s}$ and $\delta=(\log^{20} q)/q+10h/s$. Call a cell \textbf{matched} if its entry is at least $(1-2\delta)s$. Such cells occupy distinct rows and columns. A \textbf{partial match} is the event $\mathcal P$ that between one and $q-1$ cells are matched and all other entries are at most $T_0$. A match is \textbf{complete} if $q$ cells are matched.
+
+\begin{lemma}\label{lem:II-margins}
+Uniformly for $0\le t\le C_0(\log q)/s$ with $C_0$ fixed,
+\begin{equation}
+    \E [e^{tV}\ind_{\{\max U_{ij}\le T_0\}}]
+        \le \exp\{nt(1-2/q)+n^2t^2/q^2+o(1)\}.
+    \label{sec:01-Colourability-threshold-15-quantiles-tables:eq2-Q6}
+\end{equation}
+For $ts=\log q+(3/2+o(1))(\log q)/q$,
+\begin{equation}
+    \E [e^{tV}\ind_{\mathcal P}]\le e^{-s+o(s)}.
+    \label{sec:01-Colourability-threshold-15-quantiles-tables:eq3-Q7}
+\end{equation}
+\end{lemma}
+
+\subsection{A single Poisson variable}
+
+Let $Z_{ij}$ be independent $\Poi(\mu)$ variables. For any table $u$ with our margins,
+\[
+    \P(U=u)=\frac{(\prod_i s_i!)^2}{n! \prod_{ij} u_{ij}!},\qquad
+    \P((Z_{ij})=u)=\frac{e^{-n} \mu^n}{\prod_{ij} u_{ij}!}.
+\]
+So conditioning $(Z_{ij})$ on the margins gives the law of $U$. For the Poisson representation at fixed $q$, see Hartigan, Pollard and Tatikonda~\cite[Sections 3--4]{HPT}.
+
+Since the entries sum to $n$, we can write
+\[
+    V=n+\sum_{ij} C(U_{ij}),\qquad \text{where}\quad C(z)=(z-\mu)^2-z.
+\]
+For $Z \sim \Poi(\mu)$, put $\alpha=t \mu$ and
+\[
+    M(t)=\E[e^{tC(Z)} \ind_{\{Z \le T_0\}}],\qquad
+    \varphi_t(x)=\frac{\E[e^{tC(Z)+ix(Z-\mu)} \ind_{\{Z \le T_0\}}]}{M(t)}.
+\]
+Thus $\varphi_t$ is the characteristic function of $Z-\mu$ under the law with density $e^{tC(Z)} \ind_{\{Z \le T_0\}}/M(t)$ relative to the Poisson law.
+
+\begin{lemma}\label{lem:table-cell}
+Let $t$ be in the range of~\eqref{sec:01-Colourability-threshold-15-quantiles-tables:eq2-Q6}. Then
+\begin{equation}
+   \log M(t)=\alpha^2+O(\alpha^3+e^{-c\mu}).
+   \label{sec:01-Colourability-threshold-15-quantiles-tables:eq8-Q9}
+\end{equation}
+With $\|x\|$ denoting distance to $2\pi\mathbb Z$,
+\begin{equation}
+   |\varphi_t(x)|\le (1+O(e^{-c\mu}))\exp(-c\mu\|x\|^2).
+   \label{sec:01-Colourability-threshold-15-quantiles-tables:eq12-Q13}
+\end{equation}
+For each fixed $A$ and $|\sqrt\mu\, x|\le A$,
+\begin{equation}
+   \log|\varphi_t(x)|
+   \le -\tfrac12\mu x^2\{1+2\alpha-O_A(\alpha^2+x^2+e^{-c\mu})\}.
+   \label{sec:01-Colourability-threshold-15-quantiles-tables:eq13-Q14}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+All fixed absolute moments of $(Z-\mu)/\sqrt{\mu}$ under the unnormalised tilt are bounded. Indeed, for $0 \le v \le \sqrt{\mu}$,
+\[
+   e^{\alpha v^2} \P(|Z-\mu| \ge v \sqrt{\mu})
+       \le 2e^{-(c-\alpha)v^2},\qquad \text{where}\quad \alpha=O((\log q)/q).
+\]
+For $Y=|Z-\mu|/\sqrt{\mu}$ and fixed $r>0$, integration of this bound gives
+\[
+ \E[Y^r e^{tC(Z)}\ind_{\{Z\le2\mu\}}]\le
+ \int_0^{\sqrt{\mu}}\frac{d}{dv}\big(v^r e^{\alpha v^2}\big)\P(Y\ge v)\,dv=O_r(1).
+\]
+For fixed $B$ sufficiently large and $2\mu<z \le T_0$,
+\[
+   e^{tC(z)} \P(Z=z) \le
+   \begin{cases}
+       e^{O_B(\alpha \mu)} \P(Z>2\mu) \le e^{-c\mu} & (z \le B\mu),\\
+       e^{3C_0 z}(e\mu/z)^z \le e^{-cz} & (z>B\mu),
+   \end{cases}
+\]
+since $tC(z) \le tT_0 z \le 3C_0z$. Thus the part above $2\mu$ contributes $O(e^{-c\mu})$ to each moment, with $c$ reduced if necessary.
+
+Subtracting $Z$ makes the quadratic orthogonal to $1$ and $Z$. Indeed, we can write
+\[
+   C(Z)=(Z)_2-2\mu Z+\mu^2.
+\]
+Using $\E(Z)_j=\mu^j$, we obtain
+\[
+   \E C(Z)=\E[ZC(Z)]=0,\qquad \E C(Z)^2=2\mu^2.
+\]
+The tilted third absolute moment of $C(Z)$ is $O(\mu^3)$, so
+\[
+   M(t)=1+t \E C(Z)+\frac{t^2}{2} \E C(Z)^2+O(t^3\mu^3+e^{-c\mu})
+       =1+\alpha^2+O(\alpha^3+e^{-c\mu}),
+\]
+which gives~\eqref{sec:01-Colourability-threshold-15-quantiles-tables:eq8-Q9}.
+
+Let $v \sim N(0,2t)$, so $\E_v e^{v(Z-\mu)}=e^{t(Z-\mu)^2}$. For $Z \le 2\mu$, completing the square gives
+\[
+   \E_v[e^{v(Z-\mu)} \ind_{\{|v|>1/10\}}]
+     =e^{t(Z-\mu)^2} \P_v(|v+2t(Z-\mu)|>1/10)
+     =O(e^{-c\mu}),
+\]
+since $2t|Z-\mu| \le 2\alpha=o(1)$ and $t(Z-\mu)^2 \le \alpha \mu$. For $|v| \le 1/10$, the full Poisson sum is
+\[
+   \E[e^{v(Z-\mu)-tZ+ix(Z-\mu)}]
+     =e^{\mu(e^{v-t}-1-v)}
+        \exp\{\mu e^{v-t}(e^{ix}-1)-i\mu x\}.
+\]
+The part with $Z>2\mu$ has modulus at most
+\[
+   e^{\mu(e^{v-t}-1-v)} \P(\Poi(e^{v-t}\mu)>2\mu)
+       \le e^{0.01\mu} \P(\Poi(e^{1/10}\mu)>2\mu)
+       \le e^{-0.19\mu}.
+\]
+Taking $x=0$ and averaging over $v$ gives
+\[
+    \E_v[e^{\mu(e^{v-t}-1-v)} \ind_{\{|v| \le 1/10\}}]=M(t)+O(e^{-c\mu}).
+\]
+For general $x$, we use $\mu e^{v-t}(\cos x-1) \le -c \mu \|x\|^2$ and divide by $M(t)$ to obtain
+\[
+    |\varphi_t(x)|\le \frac{M(t)+O(e^{-c\mu})}{M(t)} e^{-c\mu \|x\|^2}+O(e^{-c\mu}).
+\]
+Since $\|x\| \le \pi$, reducing $c$ gives~\eqref{sec:01-Colourability-threshold-15-quantiles-tables:eq12-Q13}.
+
+Finally put $u=\sqrt{\mu} x$. For $|u| \le A$, the Poisson characteristic function satisfies
+\[
+   |\E e^{ix(Z-\mu)}|=e^{\mu(\cos x-1)} \ge e^{-A^2/2}.
+\]
+The moment bounds control the effect of tilting and truncating the law, giving
+\[
+   |\varphi_t(x)-\E e^{ix(Z-\mu)}|=O(\alpha+e^{-c\mu}).
+\]
+Hence $\log|\varphi_t(x)|$ has bounded mixed derivatives up to order two in each of $\alpha,u$. At zero tilt, the derivative in $t$ before truncation is the real part of
+\[
+   \frac{\E[C(Z)e^{ixZ}]}{\E e^{ixZ}}-\E C(Z)
+      =\mu^2(e^{2ix}-2e^{ix}+1)=\mu^2(e^{ix}-1)^2.
+\]
+Expanding in $t$ at zero gives
+\[
+   \log|\varphi_t(x)|
+   =\mu(\cos x-1)+t\mu^2 \Re \left[(e^{ix}-1)^2\right]
+       +O_A((\alpha^2+e^{-c\mu})u^2).
+\]
+Indeed, the remainder $r(u)$ is even and vanishes at zero. By the mixed derivative bounds for the Taylor remainder and the exponential tail bound for the truncation and its first two $u$ derivatives,
+\[
+    |r(u)| \le \frac{u^2}{2} \sup_{|v| \le A}|r''(v)|
+      =O_A((\alpha^2+e^{-c\mu})u^2).
+\]
+Since $\Re \left[(e^{ix}-1)^2\right]=-x^2+O(x^4)$, this proves~\eqref{sec:01-Colourability-threshold-15-quantiles-tables:eq13-Q14}.
+\end{proof}
+
+\subsection{Conditioning on the margins}
+
+\begin{proof}[Proof of Lemma~\ref{lem:II-margins}, \eqref{sec:01-Colourability-threshold-15-quantiles-tables:eq2-Q6}]
+Write $P_t$ for the probability of the specified margins under the independent tilted laws and $P_{\rm raw}$ for their probability under the original Poisson laws. Since $\sum U_{ij}=n$, we have
+\begin{equation}
+    \E[e^{tV}\ind_{\{\max U_{ij}\le T_0\}}]
+       =e^{nt}M(t)^{q^2}P_t/P_{\rm raw}.
+    \label{sec:01-Colourability-threshold-15-quantiles-tables:eq6-Q8}
+\end{equation}
+For $D=2q-1$, let $P_G=(2\pi)^{-D/2}\sqrt{n}/s^q$. Conditioning first on the total, then using independence of the row and column labels, gives
+\[
+   P_{\rm raw}
+   =\frac{e^{-n}n^n}{n!}
+     \left(\frac{n!q^{-n}}{\prod_i s_i!}\right)^2
+   =P_G\exp\{O(q/s)\}=(1+o(1))P_G .
+\]
+Here Stirling's formula uses $\sum_i(s_i-s)=0$ and $\sum_i(s_i-s)^2\le q$.
+
+Invert on the rows and the first $q-1$ columns. Put $y_q=0$, $X_{ij}=x_i+y_j$ and $d\nu=(2\pi)^{-D}dx\,dy$. Then
+\[
+  \begin{aligned}
+    P_t&=\int_{[-\pi,\pi]^D} e^{-i\sum_j(s_j-s)(x_j+y_j)}
+                  \prod_{ij} \varphi_t(X_{ij}) d\nu\\
+       &\le \int_{[-\pi,\pi]^D} \prod_{ij}|\varphi_t(X_{ij})| d\nu .
+  \end{aligned}
+\]
+The corresponding real Gaussian integral for $a>0$ is
+\begin{equation}
+    \int_{\mathbb R^D}\exp\Big(-\frac{a\mu}2\sum_{ij}X_{ij}^2\Big)\,d\nu
+       =a^{-D/2}P_G .
+    \label{sec:01-Colourability-threshold-15-quantiles-tables:eq10-Q11}
+\end{equation}
+Indeed, for $a=1$, the row block is $sI_q$ and the off-diagonal block has all entries $\mu$. Taking the Schur complement gives the determinant
+\[
+   s^q \det\left(sI_{q-1}-\frac{q\mu^2}{s} \ind \ind^{\mathsf T}\right)
+     =s^D \left(1-\frac{q-1}{q}\right)=s^{2q}/n,
+\]
+where $\ind$ is the vector of ones. Under the normalised Gaussian law, the array $(\sqrt{a\mu} X_{ij})$ is a standard Gaussian on the $D$-dimensional space of additive arrays. By row and column symmetry,
+\[
+    \Var(\sqrt{a\mu} X_{ij})=\frac{1}{q^2} \E \sum_{kl} a\mu X_{kl}^2=\frac{D}{q^2}.
+\]
+So for $\mathcal B_R=\{\max_{ij} \sqrt{\mu} |X_{ij}| \le R\}$,
+\[
+    \P(\mathcal B_R^c) \le 2q^2 e^{-aq^2R^2/(2D)} \le 2q^2 e^{-aqR^2/4}.
+\]
+
+Fix $0<\eta<\pi/4$. If any $\|X_{ij}\| \ge \eta$, the identity $X_{ij}=X_{il}-X_{kl}+X_{kj}$ gives
+\[
+   q^2\eta^2\le 3\sum_{kl}(\|X_{il}\|^2+\|X_{kl}\|^2+\|X_{kj}\|^2)
+               \le 9q\sum_{kl}\|X_{kl}\|^2 .
+\]
+Since $\log s=o(\mu)$, on this region we have
+\[
+    \prod_{ij}|\varphi_t(X_{ij})|
+     \le (1+o(1))e^{-c\mu \sum_{kl}\|X_{kl}\|^2}
+     \le e^{-c_\eta q\mu}=o((1+2\alpha)^{-D/2} P_G)
+\]
+by~\eqref{sec:01-Colourability-threshold-15-quantiles-tables:eq12-Q13}. Otherwise $y_q=0$ forces $|x_i|<\eta$ and $|y_j|<2\eta$, so there is no wrapping. For $A$ sufficiently large, the integral over the remaining part outside $\mathcal B_A$ is at most
+\[
+    (1+o(1)) \int_{\mathbb R^D \setminus \mathcal B_A}
+       e^{-c\mu \sum_{ij}X_{ij}^2} d\nu
+    \le P_G e^{O(q)} 2q^2 e^{-cqA^2/2}
+    =o((1+2\alpha)^{-D/2} P_G)
+\]
+by the same bound and~\eqref{sec:01-Colourability-threshold-15-quantiles-tables:eq10-Q11}.
+
+On $\mathcal B_R$ with $R \le A$, we have
+\[
+    \prod_{ij}|\varphi_t(X_{ij})| \le
+       \exp\left(-\frac{a_R\mu}{2} \sum_{ij}X_{ij}^2\right),\qquad \text{where}\quad
+    a_R=1+2\alpha-C_A(\alpha^2+R^2/\mu+e^{-c\mu})
+\]
+by~\eqref{sec:01-Colourability-threshold-15-quantiles-tables:eq13-Q14}. Halve $R$ from $A$ down to $R_0=K\sqrt{(\log q)/q}$, stopping at $R_0$ in the last step. Since $a_R \ge 1/2$ and $q\alpha^2=o(1)$, for $K$ sufficiently large,
+\[
+ \begin{aligned}
+   \frac{\int_{\mathcal B_R \setminus \mathcal B_{R/2}} \prod_{ij}|\varphi_t(X_{ij})| d\nu}
+        {(1+2\alpha)^{-D/2} P_G}
+    &\le \left(\frac{1+2\alpha}{a_R}\right)^{D/2} 2q^2 e^{-a_R qR^2/16}\\
+    &\le 2q^2 \exp\{o(1)+O_A(qR^2/\mu)-qR^2/32\}=O(q^{-3}).
+ \end{aligned}
+\]
+There are $O(\log q)$ steps and $qR_0^2/\mu=o(1)$. Including the last box gives
+\[
+   P_t \le a_{R_0}^{-D/2} P_G+o((1+2\alpha)^{-D/2} P_G)
+       =(1+o(1))(1+2\alpha)^{-D/2} P_G.
+\]
+Thus
+\[
+   \log(P_t/P_{\rm raw}) \le -\frac{D}{2} \log(1+2\alpha)+o(1)=-2qt\mu+o(1).
+\]
+Since $q^2\alpha^3=o(1)$, we have $q^2 \log M(t)=q^2\alpha^2+o(1)$ by~\eqref{sec:01-Colourability-threshold-15-quantiles-tables:eq8-Q9}. Hence
+\[
+ \begin{aligned}
+    \log \E[e^{tV} \ind_{\{\max U_{ij} \le T_0\}}]
+        &=nt+q^2 \log M(t)+\log(P_t/P_{\rm raw})\\
+        &\le nt(1-2/q)+n^2t^2/q^2+o(1)
+ \end{aligned}
+\]
+by~\eqref{sec:01-Colourability-threshold-15-quantiles-tables:eq6-Q8}.
+\end{proof}
+
+\subsection{Partial matches}\label{sec:01-Colourability-threshold-15-determinant-tables}
+
+\begin{proof}[Proof of Lemma~\ref{lem:II-margins}, \eqref{sec:01-Colourability-threshold-15-quantiles-tables:eq3-Q7}]
+Fix the positions of $k$ matched cells, $1 \le k \le q-1$, and put $l=q-k$. Reorder rows and columns to put them in the first $k$ diagonal positions, writing $s_i,s'_j$ for the reordered margins. Let $\mathcal P_i$ be the restriction on row $i$ that the specified cell, if any, is matched and all other entries are at most $T_0$. Write $\E_{\rm row}$ for expectation under independent multinomial rows of sizes $s_i$ with uniform probabilities $1/q$. Conditioning on the column sums gives the law of $U$, with reciprocal conditioning probability
+\[
+    \frac{\prod_j s'_j!}{n!q^{-n}}=\exp\{O(q\log n)\}=e^{o(s)} .
+\]
+Fix $0<\xi<1/2$. To retain the effect of the $l$ unmatched columns, put
+\[
+    R=\sqrt{\log q},\qquad b=\log(qR/l),\qquad
+    \gamma=1-\xi.
+\]
+Before removing the conditioning, multiply by
+\[
+    \exp\Big\{\gamma b\sum_i\sum_{j>k}U_{ij}
+                       -\gamma b\sum_{j>k}s'_j\Big\}=1 .
+\]
+The factor $e^{\gamma b}$ per point in an unmatched column compensates for the small number of points sent there by matched rows. With $V_i=\sum_j(U_{ij}-\mu)^2$, independence of the rows after removing the conditioning gives
+\[
+    \E[e^{tV} \ind_{\cap_i \mathcal P_i}]
+       \le e^{o(s)-\gamma b\sum_{j>k}s'_j} \prod_{i=1}^q F_i,
+\]
+where the factor for row $i$ is
+\[
+    F_i=\E_{\rm row}\left[e^{tV_i+\gamma b\sum_{j>k}U_{ij}} \ind_{\mathcal P_i}\right].
+\]
+
+In a matched row $i \le k$, write $x=1-U_{ii}/s_i \le 3\delta$. Since the off-diagonal entries sum to $s_ix$,
+\[
+   V_i\le s_i^2((1-x)^2+x^2-1/q)+(s_i-s)^2/q
+       \le s_i^2(1-1/q-2(1-3\delta)x)+1/q.
+\]
+After this replacement we can drop all restrictions on the row. The multinomial formula gives
+\[
+    F_i \le e^{t s_i^2(1-1/q)+t/q}
+    \left(\frac{1+(k-1+l e^{\gamma b})e^{-2t s_i(1-3\delta)}}{q}\right)^{s_i}.
+\]
+Since $le^{\gamma b} \le qR$ and $ts_i(1-3\delta)=\log q+o(1)$, the numerator in parentheses is $1+O(R/q)$. Also
+\[
+    ts_i(1-1/q)-\log q=(3/2-1+o(1))(\log q)/q.
+\]
+Thus
+\[
+ \begin{aligned}
+   \sum_{i \le k} \log F_i
+     &\le \sum_{i \le k} s_i\{ts_i(1-1/q)-\log q+O(R/q)\}+kt/q\\
+     &=(1/2+o(1))sk(\log q)/q.
+ \end{aligned}
+\]
+
+For $i>k$, put $t'=t/\xi$. By H\"older's inequality with exponents $1/\gamma$ and $1/\xi$,
+\[
+ \begin{aligned}
+    F_i &\le \left(\E_{\rm row} e^{b\sum_{j>k} U_{ij}}\right)^\gamma
+              \left(\E_{\rm row}[e^{t'V_i} \ind_{\mathcal P_i}]\right)^\xi\\
+        &=(R+k/q)^{\gamma s_i}
+              \left(\E_{\rm row}[e^{t'V_i} \ind_{\mathcal P_i}]\right)^\xi ,
+ \end{aligned}
+\]
+since $(k+le^b)/q=k/q+R$. For the second factor, condition independent $Z_{ij} \sim \Poi(\mu)$ on $\sum_j Z_{ij}=s_i$. On this event,
+\[
+    \sum_j (Z_{ij}-\mu)^2=s_i+\sum_j C(Z_{ij}).
+\]
+Dropping the row sum constraint in the numerator and keeping $Z_{ij} \le T_0$ for all $j$, we obtain by independence and Stirling's formula
+\[
+    \E_{\rm row}[e^{t'V_i} \ind_{\mathcal P_i}]
+      \le \frac{e^{t's_i}M(t')^q}{\P(\Poi(s)=s_i)}
+      =\exp\{t's_i+q \log M(t')+O(\log s)\}.
+\]
+Since $\xi$ is fixed, $t' \le (2/\xi)(\log q)/s$ for large $q$. Hence
+\[
+    q^2 \log M(t')=O_\xi\left(q^2(t'\mu)^2+q^2 e^{-c\mu}\right)=O_\xi(\log^2 q)
+\]
+by Lemma~\ref{lem:table-cell}. Summing over the unmatched rows gives
+\[
+    \xi \sum_{i>k} \log \E_{\rm row}[e^{t'V_i} \ind_{\mathcal P_i}]
+      \le tn+O_\xi(q \log s+\log^2 q)=o(s),
+\]
+since $s>q \log^2 q$.
+Combining the first factors with the column term gives
+\[
+  \begin{aligned}
+   \gamma \sum_{i>k}s_i \log(R+k/q)-\gamma b\sum_{j>k}s'_j
+       &=\gamma sl\{\log(1+k/(qR))-\log(q/l)\}+O(q\log q)\\
+       &\le -(\gamma-o(1))sl\log(q/l)+o(s),
+  \end{aligned}
+\]
+since $\log(1+k/(qR)) \le k/(qR)$ and $\log(q/l) \ge k/q$. Including the matched rows, we get
+\[
+    \frac{1}{s} \log \E[e^{tV} \ind_{\cap_i \mathcal P_i}]
+       \le (1/2+o(1))k(\log q)/q-(\gamma-o(1))(q-k)\log(q/(q-k))+o(1).
+\]
+The errors are uniform in $k$, so we can take their coefficients independent of $k$. Write $f(k)$ for this upper bound. Then
+\[
+    f''(k)=\frac{\gamma-o(1)}{q-k}>0.
+\]
+By convexity it suffices to evaluate $f$ at the endpoints, where
+\[
+    f(1)=-\gamma+o(1),\qquad f(q-1)=-(\gamma-1/2+o(1))\log q.
+\]
+Since $\gamma>1/2$, summing over the choices of matched positions gives
+\[
+    \E[e^{tV} \ind_{\mathcal P}]
+       \le \sum_{k=1}^{q-1} \binom{q}{k}^2 k! e^{sf(k)}
+       \le e^{O(q \log q)} e^{-\gamma s+o(s)}.
+\]
+Thus for every fixed $0<\xi<1/2$,
+\[
+    \limsup_{q \to \infty} \frac{1}{s} \log \E[e^{tV} \ind_{\mathcal P}]
+       \le -1+\xi.
+\]
+Letting $\xi \downarrow 0$ proves~\eqref{sec:01-Colourability-threshold-15-quantiles-tables:eq3-Q7}.
+\end{proof}

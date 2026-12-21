@@ -1,0 +1,1053 @@
+\section{The upper bound and the ordered count}\label{sec:ordered}
+
+For $s\ge\log^2 q$, we prove the upper bound by counting partitions that block single-vertex moves from nonsingleton classes towards larger ones, breaking ties in one direction. For $\log^2 q\le s\le q\log^2 q$, we also prove the lower bound by a second moment argument that blocks single-vertex moves towards lower labels.
+
+\subsection{One move and the upper bound}\label{sec:one-move}
+
+\begin{lemma}\label{lem:II-one-move}
+Suppose $s \ge \log^2 q$ and $d=D(n,q)+\eps+o(\eps)$, where $\eps>0$ is fixed. Then $G(n,m)$ is whp not $q$-colourable. If $s>q\log^2 q$, the same holds for $\eps=1/(2\sqrt{\log q})$.
+\end{lemma}
+
+\begin{proof}
+If the graph is $q$-colourable, split classes to obtain $q$ nonempty classes. Among proper partitions into $q$ such classes, maximise $\sum_i a_i^2$. Orient each pair of classes of sizes at least two towards the larger, breaking ties in favour of the class containing the least vertex of the pair. Every vertex in the source meets the target, since moving one without such a neighbour gives
+\[
+ (a_i-1)^2+(a_j+1)^2-a_i^2-a_j^2=2(a_j-a_i+1)>0.
+\]
+The pairs from one source vertex to the target form a \textbf{block}. These blocks are disjoint and require no class labels. We count proper partitions with an edge in every block.
+
+Put
+\[
+ \delta=\begin{cases}
+    (\log q)^{-1/8},&\log^2 q\le s\le q\log^2 q,\\
+    1/(\log q),&s>q\log^2 q
+ \end{cases}
+ \qquad D_a=\sum_i(a_i-s)^2,\quad D_0=\frac{\delta^3 q s^2}{\log^2 q}.
+\]
+In both ranges, $\delta=o(\eps)$, also for the shrinking $\eps$ in the second. The Gaussian bound gives $\E e^{c(\log q)(B_1-s)^2/s} \le C$ for some absolute $c>0$. The expected number of proper partitions with $D_a>D_0$ is
+\[
+ \begin{aligned}
+ &e^\Phi \E \left[\ind_{\{\sum B_i=n,\ D_{\mathbf{B}}>D_0\}} e^{g(A_*-D_{\mathbf{B}}/2)-g(A_*)+\lambda D_{\mathbf{B}}/2} \right]
+ \le e^\Phi \P(D_{\mathbf{B}}>D_0)\\
+ &\qquad \le e^{\Phi-c(\log q) D_0/s} C^q
+ =e^{\Phi+O(q)-c \delta^3 qs/(\log q)}=e^{-\omega(s)}
+ \end{aligned}
+\]
+by~\eqref{sec:01-Colourability-threshold-15-centre:eq2-4}. Here $\Phi=O(s)$ and $\delta^3 \min(s,q)/(\log q)\to \infty$.
+
+For $D_a\le D_0$, call a class \textbf{ordinary} if $|a_i-s|\le \delta s/(\log q)$. Then
+\[
+ \#\{i:|a_i-s|>\delta s/(\log q)\} \le \frac{D_0 \log^2 q}{\delta^2 s^2}=\delta q.
+\]
+Expanding the squares in $D_a$ gives
+\[
+ \sum_i a_i^2=ns+D_a=O(ns).
+\]
+Thus $A(a)=N(1+O(1/q))$. Take independent edges of probability $p=m/A(a)$ on eligible pairs. Since $t=T_*+O(1/q)$ by the proof of Lemma~\ref{lem:location},
+\[
+ -s \log(1-p)=t+O((\log q)/q)=2\log q+O\left(\frac{\log q}{q}+\frac{\log \log q}{s} \right)
+ =2\log q+O(\delta).
+\]
+Let $\mathcal B$ be the family of blocks between ordinary classes. Each pair of ordinary classes contributes one block per source vertex, so
+\[
+    |\mathcal B|\ge \binom{\lceil(1-\delta)q\rceil}{2}s(1-\delta/(\log q))
+                  \ge (1-O(\delta))nq/2.
+\]
+For each $S\in \mathcal B$, the size of the target class gives
+\[
+    (1-p)^{|S|}=\exp\{-(2\log q+O(\delta))(1+O(\delta/(\log q)))\}
+                  =q^{-2}(1+O(\delta)).
+\]
+Given $m$ edges, we have $G(n,m)$ conditioned on properness. Since $m$ is a binomial mode,
+\[
+ \begin{aligned}
+ \P(\text{edge in every block}\mid \text{proper})
+ &\le \frac{\prod_{S\in \mathcal B}(1-(1-p)^{|S|})}{\P(\Bin(A(a),p)=m)}\\
+ &\le (A(a)+1)e^{-|\mathcal B|q^{-2}(1+O(\delta))}
+ \le e^{-s/2+O(\delta s+\log n)}.
+ \end{aligned}
+\]
+By Lemma~\ref{lem:location},
+\[
+    \log \E Y_q=\frac{s}{2}(1+D(n,q)-d)+O\left(\frac{s}{\log q} \right)
+        =\frac{s}{2}(1-\eps)+o(\eps s).
+\]
+Since $\log n=O(s/(\log q))=o(\eps s)$,
+\[
+ \begin{aligned}[b]
+ \P(\chi(G(n,m))\le q)
+ &\le e^{-\omega(s)}+\E Y_q\exp\{-s/2+O(\delta s+\log n)\}\\
+ &\le \exp\{-\eps s/2+o(\eps s)\}=o(1).
+ \end{aligned}
+    \qedhere
+\]
+\end{proof}
+
+\subsection{The ordered count}\label{app:rigid}
+
+For the lower bound, take $\log^2 q\le s\le q\log^2 q$ and any $m$ with $\beta=-\log(1-m/N)$ satisfying $\beta s=2\log q+O(1/(\log q))$. We need the exact logarithm, since at $s=\log^2 q$,
+\[
+ s(\beta-m/N)=s(\beta-1+e^{-\beta})=s\beta^2/2+O(s\beta^3)=2+o(1).
+\]
+
+All maps have labelled colours $1,\ldots,q$. Let $a_i$ be the class sizes and put
+\[
+    w=\min(3 \sqrt{s},s/(\log q)-\tfrac{1}{8} \log \log q).
+\]
+A profile is \textbf{admissible} if
+\[
+    |a_i-s|\le w,\qquad
+    D_a=\sum_i(a_i-s)^2 \le n/\sqrt{\log q},\qquad
+    \#\{i:|a_i-s|>s/(4 \log q)\} \le q/(\log^4 q).
+\]
+For $I\subseteq[q]$ of size $r$, Cauchy--Schwarz gives
+\[
+    \left|\sum_{i\in I}a_i-rs\right|\le
+    \left(r\sum_{i\in I}(a_i-s)^2\right)^{1/2} \le \sqrt{rD_a}.
+\]
+Among any $h>q/(\log^2 q)$ classes, at most $q/(\log^4 q)=o(h)$ have $|a_i-s|>s/(4\log q)$.
+
+Let $Z$ count proper maps of admissible sizes in $G(n,m)$. Each such partition gives $q!$ maps, but rigidity depends on the labelling. A map is \textbf{rigid} if each vertex of colour $i$ has a neighbour in every class $j<i$. All pairs from the vertex to class $j$ form a block with this vertex as \textbf{centre} and class $j$ as \textbf{target}. A map is \textbf{separated} if every independent set of size in $[s-w,s+w]$ meets each class in at most $10s/(\log q)$ or at least $(1-10/(\log q))s$ vertices. Let $X$ count rigid separated maps in $Z$, and write $Z_a,X_a$ for the counts at profile $a$.
+
+For $\E X>0$, Cauchy--Schwarz gives
+\[
+ \P(X>0)\ge \frac{(\E X)^2}{\E X^2}.
+\]
+Summing over ordered pairs of maps, we have
+\[
+ \E X^2=\sum_{\sigma,\tau} \P(\sigma,\tau \text{ both counted by }X).
+\]
+We group pairs by their class intersections. When all are small, we need a relative error $o(1)$ in comparing the two families of tests given joint properness, after averaging at fixed profiles. Each $x$ with $\sigma(x)\ne\tau(x)$ is a \textbf{mover}. Its \textbf{move} from $\sigma(x)$ to $\tau(x)$ need not preserve properness by itself. When classes nearly coincide, a vertex moving to a lower label must have had a neighbour of that label among the other movers. This limits the number of nearby rigid maps.
+
+\subsection{Small intersections in \texorpdfstring{$G(n,m)$}{G(n,m)}}\label{sec:01-Colourability-threshold-15-wide-tables}
+
+Keep $\log^2 q \le s \le q \log^2 q$ and put $J=s \log q$. In particular, $\log n=O(\log q)$.
+
+Take any two lists $a,b$ of $q$ nonnegative integer margins at most $2s$, with common total $v\le n$. Match the $v$ labelled row points to the $v$ labelled column points by a uniform bijection, giving joint counts $U_{ij}$. For the row and column factorial sums and the within-cell pair count, put
+\[
+    R_r=\sum_i(a_i)_r,\quad C_r=\sum_j(b_j)_r,\quad
+    C=\sum_{ij} \binom{U_{ij}}{2},\quad \Omega=\{\max U_{ij} \le 10s/(\log q)\}.
+\]
+Counting pairs in the same row whose images lie in the same column gives
+\[
+    e_0=\E C=\sum_i \binom{a_i}{2} \frac{C_2}{(v)_2}=\frac{R_2 C_2}{2(v)_2} \quad(v\ge2),\qquad e_0=0\quad(v<2).
+\]
+
+\begin{lemma}
+For $0 \le t \le 3 (\log q)/s$, with $u=e^t-1$, the following are uniform upper bounds on $\E [e^{tC} \ind_\Omega]$.
+\begin{equation}
+    \begin{array}{ll}
+    \exp(O(J)) & \text{always},\\
+    \exp(ue_0+O(J^2/v)) & v \ge n/3,\\
+    \exp(ue_0+o(1)) & v=n,\quad |a_i-s|,|b_j-s|\le 3 \sqrt{s} \quad \text{for all }i,j .
+    \end{array} \label{sec:01-Colourability-threshold-15-wide-tables:eq3-R1}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $v<2$, $C=0$. Otherwise let $I_f$ indicate that the images of a pair $f$ in one row lie in one column. Then
+\[
+    e^{tC}=\prod_f(1+uI_f)=\sum_{\mathcal A} u^{|\mathcal A|}\prod_{f\in \mathcal A}I_f .
+\]
+Each component of the selected pairs must occupy one cell. Retain only the cap on component sizes. For $2\le r\le \lfloor 10s/(\log q)\rfloor$, an object consists of $r$ points of one row and an injection into one column. Give it weight $g_r/v^r$, summing over connected graphs on those points. By counting spanning trees and extra edges,
+\[
+ g_r=\sum_{\mathcal A\ \mathrm{connected}}u^{|\mathcal A|}
+ \le r^{r-2}u^{r-1}(1+u)^{\binom{r}{2}}.
+\]
+For two and three points, we can count the connected graphs exactly, giving
+\[
+ g_2=u,\qquad g_3=3u^2+u^3.
+\]
+Summing over the choices of row points and their images, we obtain the total weight at size $r$,
+\[
+ H_r=\sum_{i,j} \binom{a_i}{r}(b_j)_r \frac{g_r}{v^r}=\frac{R_r C_r g_r}{r!v^r}.
+\]
+Set $H_r=0$ outside this range. For fixed $c>0$, since $tr\le30$, $u=O((\log q)/s)$ and $R_r,C_r\le v(2s)^{r-1}$,
+\[
+ e^{cr} H_r\le v\left(\frac{4s^2u}{v} \right)^{r-1} \frac{r^{r-2} e^{(c+15)r}}{r!}
+ \le v(K_c J/v)^{r-1}.
+\]
+
+With disjoint domains and disjoint images, $R$ prescribed assignments have probability $1/(v)_R$, so we multiply the product of weights by $F(R)=v^R/(v)_R$. Extend $F$ constantly past $v$. For $R\le v$,
+\[
+ 0\le \log F(R)=-\sum_{j=0}^{R-1} \log(1-j/v)\le -\int_0^R \log(1-x/v) dx\le R .
+\]
+For $v\ge2K_1 J$, summing over ordered tuples without disjointness gives
+\[
+ \E[e^{tC}\ind_\Omega]\le \sum_{k\ge0} \frac{1}{k!}
+ \Big(\sum_{r\ge2}e^rH_r\Big)^k=\exp(O(J)).
+\]
+Otherwise, on $\Omega$, $tC\le tv\max U_{ij}/2\le15v=O(J)$.
+
+For $v\ge n/3$, we have $J/v=O((\log q)/q)$, $J^3/v^2=O((\log^5 q)/q)$ and $s(\log^3 q)/v=O((\log^3 q)/q)$. Hence
+\[
+    \sum_{r\ge k+1}e^{cr}H_r\le v\sum_{j\ge k}(K_c J/v)^j=O_c(J^k/v^{k-1})\qquad(k=1,2,3).
+\]
+Give objects independent Poisson multiplicities with means their weights, counting copies in $R$. Let $\mathcal D$ denote disjointness of domains and of images. Let $\mathcal B$ exclude \textbf{conflicts} between objects of order two, i.e.\ shared domain or image points, including repeated copies. A collection in $\mathcal D$ has no repeats, hence has probability $e^{-\sum H_r}$ times the product of its weights. Thus
+\begin{equation}
+ e^{-\sum H_r} \E[e^{tC}\ind_\Omega]
+ \le \E[F(R)\ind_{\mathcal D}]
+ \le \E[F(R)\ind_{\mathcal B}]
+ \le \E F(R)\P(\mathcal B).
+ \label{sec:01-Colourability-threshold-15-wide-tables:eq6-R1a}
+\end{equation}
+The last inequality is product correlation since $F$ increases and $\ind_{\mathcal B}$ decreases. For one coordinate $Y$, an independent copy $Y'$ and bounded $f,g$ of opposite monotonicity,
+\[
+ 2\Cov(f(Y),g(Y))=\E[(f(Y)-f(Y'))(g(Y)-g(Y'))]\le0.
+\]
+Conditioning gives induction over the finitely many coordinates, as $F$ is bounded for fixed $v$. For large fixed $K$,
+\[
+ \E [F(R) \ind_{\{R>KJ\}}] \le e^{-KJ} \E e^{2R}
+ =\exp \Big(-KJ+\sum_{r\ge2}H_r(e^{2r}-1)\Big)\le e^{-J}.
+\]
+Expanding the logarithm up to $KJ$ gives
+\[
+ \log F(R)=\sum_{j=0}^{R-1}(j/v+O(j^2/v^2))=\frac{R^2}{2v}+O(J/v+J^3/v^2)\qquad (R\le KJ).
+\]
+Including the tail and using $\log v=O(\log q)=o(J)$, we obtain
+\[
+ \E F(R)\le e^{O(J^2/v)}+e^{-J}=e^{O(J^2/v)}.
+\]
+Separating the objects of size two, we also have
+\[
+ \sum H_r=H_2+O(J^2/v)=ue_0(1-1/v)+O(J^2/v),
+\]
+which proves the second line of~\eqref{sec:01-Colourability-threshold-15-wide-tables:eq3-R1}.
+
+For the third bound, we need the cancellation between triples, prescribed images and conflicts in~\eqref{sec:01-Colourability-threshold-15-wide-tables:eq6-R1a}. For $0\le z=O(J/v)$, using $e^{rz}-1\le rz e^{rz}$ gives
+\[
+ \log \E e^{z(R-2H_2)}
+ =H_2(e^{2z}-1-2z)+\sum_{r\ge3} H_r(e^{rz}-1)
+ =O(Jz^2+zJ^2/v).
+\]
+Applying this estimate at $z$ and $2z$, we get
+\[
+ \E(e^{z(R-2H_2)}-1)^2
+ =\E e^{2z(R-2H_2)}-2\E e^{z(R-2H_2)}+1=O(J^3/v^2)=o(1).
+\]
+For $z=(KJ+2H_2)/(2v)$ and $R\le KJ$,
+\[
+ \log F(R)-2H_2^2/v=\frac{(R+2H_2)(R-2H_2)}{2v}+o(1)\le z(R-2H_2)_++o(1).
+\]
+Since $e^{x_+}\le1+|e^x-1|$, Cauchy--Schwarz and the tail bound give
+\[
+ e^{-2H_2^2/v} \E F(R)\le e^{o(1)} \left(1+\sqrt{\E(e^{z(R-2H_2)}-1)^2} \right)+e^{-J}=1+o(1).
+\]
+
+For an object $\gamma$ of order two, let $\lambda_\gamma$ be its weight and $\Gamma_\gamma$ the objects of order two conflicting with it, including $\gamma$. Write $x\in \gamma$ for a domain or image point. Then
+\[
+ \sum_{\gamma \ni x} \lambda_\gamma=\frac{u}{v^2}
+ \begin{cases}
+ (a_i-1)C_2,& x\text{ in row }i,\\
+ (b_j-1)R_2,& x\text{ in column }j.
+ \end{cases}
+\]
+Summing over the four points of $\gamma$ bounds the total weight of its conflicts. Writing
+\[
+ \rho_\gamma=\sum_{\eta \in \Gamma_\gamma}\lambda_\eta,\qquad\text{we get}\qquad
+ \rho=\max_\gamma \rho_\gamma=O(J/v).
+\]
+For $0\le z\le1$, give nonconflicting sets $I$ of these objects the law
+\[
+ \P_z(I)=\frac{\prod_{\gamma \in I} z\lambda_\gamma}{Z(z)},\qquad\text{where}\qquad
+ Z(z)=\sum_{I\ \mathrm{nonconflicting}}\prod_{\gamma \in I}z\lambda_\gamma.
+\]
+Summing the Poisson probabilities of these sets gives
+\[
+ \P(\mathcal B)=e^{-H_2} Z(1).
+\]
+Removing one or two distinct objects gives
+\[
+ \begin{aligned}
+ \P_z(\gamma \in I)&=z\lambda_\gamma \P_z(I\cap \Gamma_\gamma=\varnothing)
+ \in [z\lambda_\gamma(1-z\rho),z\lambda_\gamma],\\
+ \P_z(\gamma,\eta \in I)&\le z^2\lambda_\gamma \lambda_\eta \qquad(\gamma \ne \eta).
+ \end{aligned}
+\]
+The lower bound follows by a union bound. Differentiating and using the first two inclusion-exclusion terms gives
+\[
+ (\log Z)'(z)
+ =\sum_\gamma \lambda_\gamma \P_z(I\cap \Gamma_\gamma=\varnothing)
+ \le \sum_\gamma \lambda_\gamma(1-z\rho_\gamma(1-z\rho)+z^2\rho_\gamma^2/2).
+\]
+Integrating from zero to one, we get
+\[
+ \log \P(\mathcal B)=-H_2+\int_0^1(\log Z)'(z) dz
+ \le -D_2/2+O(H_2\rho^2)=-D_2/2+o(1),
+\]
+where $D_2=\sum_\gamma \lambda_\gamma \rho_\gamma$. To bound the overcount from summing once per shared point, consider distinct points $x,y$. Then
+\[
+ \sum_{\eta \ni x,y}\lambda_\eta \le \frac{u}{v^2}
+ \begin{cases}
+ \max(R_2,C_2)=O(vs),&x,y\text{ on one side},\\
+ 2(a_i-1)(b_j-1)=O(s^2),&x\text{ in row }i,\ y\text{ in column }j.
+ \end{cases}
+\]
+Each conflict is overcounted by at most the number of pairs of shared points. Hence
+\[
+ 0\le \sum_x \left(\sum_{\gamma \ni x} \lambda_\gamma \right)^2-D_2
+ \le \sum_\gamma \lambda_\gamma \sum_{\{x,y\}\subset \gamma}\sum_{\eta \ni x,y}\lambda_\eta
+ =O(H_2us/v)=o(1).
+\]
+Put $S=R_2/v$, $T=C_2/v$. Then
+\[
+ \begin{aligned}
+ D_2
+ &=\frac{u^2}{v^4}\Big(C_2^2\sum_i a_i(a_i-1)^2+R_2^2\sum_j b_j(b_j-1)^2\Big)+o(1)\\
+ &=\frac{u^2}{v} \left(\frac{R_3+R_2}{v}T^2+\frac{C_3+C_2}{v}S^2\right)+o(1)
+ =\frac{u^2}{v} \left(\frac{R_3}{v}T^2+\frac{C_3}{v}S^2\right)+o(1),
+ \end{aligned}
+\]
+since $u^2(ST^2+TS^2)/v=O(s(\log^2 q)/v)$. Also
+\[
+ H_2=uST/2=ue_0+o(1),\quad H_3=\frac{u^2 R_3 C_3}{2v^3}+O\left(\frac{s \log^3 q}{v} \right),\quad \sum_{r\ge4}H_r=o(1).
+\]
+Thus
+\[
+ \begin{aligned}
+ \log \E[e^{tC}\ind_\Omega]&\le ue_0+H_3+2H_2^2/v-D_2/2+o(1)\\
+ &=ue_0+\frac{u^2}{2v} \left(\frac{R_3}{v}-S^2\right)\left(\frac{C_3}{v}-T^2\right)+o(1)
+ \end{aligned}
+\]
+by~\eqref{sec:01-Colourability-threshold-15-wide-tables:eq6-R1a}. Assume the hypotheses of the third line of~\eqref{sec:01-Colourability-threshold-15-wide-tables:eq3-R1}. Let $I$ be the row of a uniform row point and $J'$ the column of a uniform column point. Then
+\[
+ \frac{R_3}{v}-S^2=\Var(a_I-1)-S=O(s),\qquad
+ \frac{C_3}{v}-T^2=\Var(b_{J'}-1)-T=O(s).
+\]
+Since $u^2s^2/n=O((\log^2 q)/n)=o(1)$, this proves~\eqref{sec:01-Colourability-threshold-15-wide-tables:eq3-R1}.
+\end{proof}
+
+Take $N=\binom{n}{2}$, $\beta=-\log(1-m/N)$ with $\beta s=2\log q+O(1/(\log q))$, and $v=n$ with both profiles as in the third line of~\eqref{sec:01-Colourability-threshold-15-wide-tables:eq3-R1}. For fixed maps $\sigma,\tau$, put $U_{ij}=|\sigma^{-1}(i)\cap \tau^{-1}(j)|$. A pair is \textbf{jointly eligible} if it is eligible for both maps. Let $R(U)$ be the joint properness probability in $G(n,m)$ divided by the product of the separate probabilities. Write
+\[
+    A=N-R_2/2,\quad B=N-C_2/2,\quad W=AB/N,\quad
+    t=\sum_{j=0}^{m-1} \frac{1}{W-j},\qquad u=e^t-1.
+\]
+
+\begin{lemma}
+Uniformly over all the tables of these margins,
+\begin{equation}
+    ts=2 \log q+O(1/(\log q)),\qquad
+    \log R(U) \le tC-ue_0+o(1),\qquad
+    \E [R(U) \ind_\Omega] \le 1+o(1). \label{sec:01-Colourability-threshold-15-wide-tables:eq12-R2}
+\end{equation}
+The average is for a uniform bijection, equivalently independent uniform maps of the given sizes.
+\end{lemma}
+
+\begin{proof}
+The jointly eligible count is $A+B-N+C=W+C-e_0$ since $e_0=(N-A)(N-B)/N$. By concavity of $g(x)=\log((x)_m)$ and $g'(W)=t$,
+\[
+ R(U)=\frac{(W+C-e_0)_m(N)_m}{(A)_m(B)_m}
+ \le e^{t(C-e_0)} \frac{(W)_m(N)_m}{(A)_m(B)_m}.
+\]
+All eligible counts are $N(1-O(1/q))$. For $\alpha=m/N=O((\log q)/s)=o(1)$,
+\[
+ t=\int_0^m \frac{dx}{W-x}+O(\alpha/N)
+ =\beta+O(\alpha(1/q+1/N)),\quad \text{so}\quad ts=2\log q+O(1/(\log q)).
+\]
+Since
+\[
+ \frac{(W-j)(N-j)}{(A-j)(B-j)}
+ =1-\frac{je_0}{(A-j)(B-j)}
+ \le \exp \Big(-\frac{je_0}{(N-j)^2}\Big),
+\]
+we have
+\[
+ \begin{aligned}
+ \log \frac{(W)_m(N)_m}{(A)_m(B)_m}
+ &\le-e_0\sum_{j=0}^{m-1} \frac{j}{(N-j)^2}
+ =-e_0\left(\int_0^\alpha \frac{x dx}{(1-x)^2}+O(\alpha/N)\right)\\
+ &=-e_0(e^\beta-1-\beta)+O(e_0\alpha/N)
+ =-e_0(u-t)+O\left(e_0(\alpha/N+\alpha^2/q)\right).
+ \end{aligned}
+\]
+Since $e_0=O(s^2)$, the error is $O(s(\log q)/N+(\log^2 q)/q)=o(1)$. Thus
+\[
+ \log R(U)\le t(C-e_0)-e_0(u-t)+o(1)=tC-ue_0+o(1).
+\]
+Exponentiating and taking expectations with the indicator of $\Omega$ gives
+\[
+ \E[R(U)\ind_\Omega]\le e^{-ue_0+o(1)} \E[e^{tC}\ind_\Omega]
+ \le e^{-ue_0+o(1)}e^{ue_0+o(1)}=1+o(1)
+\]
+by~\eqref{sec:01-Colourability-threshold-15-wide-tables:eq3-R1}.
+\end{proof}
+
+\subsection{Rigidity probabilities for one and two maps}\label{sec:01-Colourability-threshold-15-wide-profiles}
+
+Keep $\log^2 q \le s \le q \log^2 q$ and $\beta s=2 \log q+O(1/(\log q))$. We use the counts $Z,X$ of Section~\ref{app:rigid} and the notation of Section~\ref{app:size-law}, with $A(a)=A_*-D_a/2$ and $\lambda=g'(A_*)$.
+
+\begin{lemma}
+For the number $Z$ of proper maps with admissible profiles,
+\begin{equation}
+    \log(\E Z/q!)=\Phi+O(\log q). \label{sec:01-Colourability-threshold-15-wide-profiles:eq4-R3}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $B=B_1$, $b^2=(\lambda+1/s)^{-1}$ and $S_q=\sum_i B_i$. Since $A_*/N=1+O(1/q)$,
+\[
+    \lambda s=-s\log(1-m/A_*)+O(sm/N^2)
+    =\beta s+O((\log q)/q)=2 \log q+O(1/(\log q))
+\]
+by the integral comparison preceding~\eqref{sec:01-Colourability-threshold-15-uniform:eq4-10}. Thus
+\[
+    \E B=s,\qquad \Var B\sim b^2,\qquad
+    \P(B=k)\le C b^{-1} e^{-c(k-s)^2/b^2}.
+\]
+Conditioning on the total can increase a mass by at most a constant factor. Indeed, by independence,
+\[
+    \frac{\P(B=k\mid S_q=n)}{\P(B=k)}
+    =\frac{\P(\sum_{i>1}B_i=n-k)}{\P(S_q=n)}
+    \le\frac{O(1/(b\sqrt{q}))}{(1+o(1))/(b\sqrt{2\pi q})}=O(1)
+\]
+by the local estimates in the proof of Lemma~\ref{lem:lattice} and the estimates following~\eqref{sec:01-Colourability-threshold-15-uniform:eq4-10}.
+
+For the width bound, let $z$ minimise the log sum in $H(s,\lambda)$ and put $x=B-s$. The Gaussian bound and $\lambda b=o(1)$ give $\E[x^2 e^{\lambda|x|}]=O(b^2)$ and $\P(B=1)\le e^{-cs\log q}$. For $k\ge2$, the ratio of successive masses gives
+\[
+ k\,\P(B=k)e^{\lambda(k-s)}=e^{z+\lambda/2}\P(B=k-1).
+\]
+Summing and using $\E x=0$,
+\[
+ \begin{aligned}
+    e^{z+\lambda/2}
+    &=e^{z+\lambda/2}\sum_{k\ge 2}\P(B=k-1)
+     =\E[B e^{\lambda x}\ind_{\{B\ge2\}}]\\
+    &=s(1+O(\lambda^2 b^2))+O(\lambda b^2).
+ \end{aligned}
+\]
+Taking logarithms gives
+\[
+    z-\log s=O((\log q)/s).
+\]
+Since $w^2/s\le 9$, the estimate for $\lambda s$ and the definition of $w$ give
+\[
+    \frac{\lambda w^2}{2}=\frac{w^2}{s}\log q+O(1/(\log q)),\qquad
+    \frac{w^2}{s}\log q\ge\min\left\{9\log q,\frac{s}{\log q}-\frac{\log\log q}{4}\right\}.
+\]
+Combining these estimates with the tangent bound for $\log\Gamma$ gives, for either sign,
+\[
+    \P(\pm x>w)\le \frac{C}{b}\sum_{y>w}e^{-\lambda y^2/2+C((\log q)/s)y}
+    \le \frac{C'}{b\lambda w}e^{-\lambda w^2/2}
+    =O(q^{-1}(\log q)^{-1/4}).
+\]
+Here $b\lambda w\gtrsim\sqrt{\log q}$. The distances $y$ have unit spacing and the log slope is at most $-\lambda w/2$. Since $\lambda w=O(1)$, the geometric factor is
+\[
+ \sum_{j\ge0}e^{-j\lambda w/2}=\frac{1}{1-e^{-\lambda w/2}}=O\left(\frac{1}{\lambda w}\right).
+\]
+Thus, with $D_{\mathbf{B}}=\sum_i(B_i-s)^2$, a union bound and Markov's inequality give
+\[
+ \begin{aligned}
+    \P((B_i)_i\text{ inadmissible}\mid S_q=n)
+    &\le Cq \P(|x|>w)+\frac{Cq\sqrt{\log q}}{n}\E x^2
+       +C\log^4 q \P(|x|>s/(4\log q))\\
+    &=O((\log q)^{-1/4}+(\log q)^{-1/2}+\log^4 q e^{-c\log q})=o(1).
+ \end{aligned}
+\]
+For admissible $a$, Taylor's formula gives
+\[
+    g(A(a))-g(A_*)+\lambda D_a/2=O(mD_a^2/n^4)=O(1/s).
+\]
+Hence
+\[
+ \begin{aligned}
+    \frac{\E Z}{q!}
+    &=\frac{n!}{q!}\sum_{a\ \mathrm{admissible}}\frac{e^{g(A(a))-g(N)}}{\prod_i a_i!}\\
+    &=e^\Phi \E\left[\ind_{\{S_q=n,\ (B_i)_i\text{ admissible}\}}
+         e^{g(A_*-D_{\mathbf{B}}/2)-g(A_*)+\lambda D_{\mathbf{B}}/2}\right]
+      =\frac{(1+o(1))e^\Phi}{b\sqrt{2\pi q}}
+ \end{aligned}
+\]
+by~\eqref{sec:01-Colourability-threshold-15-centre:eq2-4}. Since $\log b=O(\log q)$, this proves~\eqref{sec:01-Colourability-threshold-15-wide-profiles:eq4-R3}.
+\end{proof}
+
+For a map of profile $a$, put $H_0=(\log q) \sqrt{m}$ and
+\[
+    p_a=(m-H_0)/A(a),\qquad \eta_a=-\log(1-p_a),\qquad
+    P_a=\prod_{i>j}(1-e^{-\eta_a a_j})^{a_i}.
+\]
+
+\begin{lemma}
+Uniformly for admissible $a$,
+\begin{equation}
+    \log P_a=-s/2+o(s),\qquad
+    \E X_a \ge(1-o(1))P_a \E Z_a. \label{sec:01-Colourability-threshold-15-wide-profiles:eq10-R4}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For one or two maps with $A=N(1-O(1/q))$ eligible pairs, take $p=(m+O(H_0))/A$. Since $s\ge \log^2q$,
+\[
+    p=O((\log q)/s),\qquad
+    -s\log(1-p)=\beta s+O((\log q)/q+sH_0/N)=2 \log q+O(1/(\log q)).
+\]
+For the vacancy probabilities we need a sharper bound on the sizes of most classes. Since $D_a\le n/\sqrt{\log q}$,
+\[
+    \#\{j:|a_j-s|>s/(\log q)^{9/8}\}
+    \le D_a(\log q)^{9/4}/s^2 \le q/(\log q)^{1/4}.
+\]
+The vacancy probability $e^{-\eta_a a_j}=q^{-2}e^{O(1/(\log q)+|a_j-s|(\log q)/s)}$ is $O(q^{-2})$ for all $j$ and $(1+o(1))q^{-2}$ outside this set. Since $a_i=s+O(w)$,
+\[
+    \log P_a=\sum_{i>j}a_i\log(1-e^{-\eta_a a_j})
+    =-q^{-2}\sum_i(i-1)a_i+o(s)
+    =-(1+o(1))n/(2q)=-s/2+o(s).
+\]
+
+Take eligible edges independently with probability $p_a$. For $|k-s|\le w$, let $V_k$ count independent $k$-sets violating separation. Write $I=(10s/(\log q),(1-10/(\log q))s)$. Summing over intersection sizes $t_i$ and taking independent $T_i\sim\Bin(a_i,1/(q+1))$ gives
+\[
+ \begin{aligned}
+    \E V_k
+    &=\sum_{\substack{\sum_i t_i=k\\\exists i:\ t_i\in I}}
+       e^{-\eta_a(k^2-\sum_i t_i^2)/2}\prod_i\binom{a_i}{t_i}\\
+    &=q^k(1+1/q)^n e^{-\eta_a k^2/2}
+       \E\left[e^{\eta_a\sum_i T_i^2/2}
+           \ind_{\{\sum_i T_i=k,\ \exists i:\ T_i\in I\}}\right].
+ \end{aligned}
+\]
+Since $w\le s/(\log q)$,
+\[
+    k\log q+n\log(1+1/q)-\eta_a k^2/2
+    \le (s-k)k(\log q)/s+s+O(s/(\log q))\le(2+o(1))s.
+\]
+For $t_i\in I$, every other intersection has size at most $k-t_i\le (1-9/(\log q))s$. For any $j$ and $s/(\log q)\le x\le (1-9/(\log q))s$,
+\[
+    \P(T_j=x)e^{\eta_a x^2/2}
+    \le \exp(-x(1-x/s)\log q+(\log 2+o(1))s)
+    \le \begin{cases}e^{-9s},&x\in I,\\ e^{-0.29s},&\text{otherwise}.\end{cases}
+\]
+For smaller $x$, split the sum into two ranges. In the first, we bound the quadratic exponent by a linear one, giving
+\[
+    \sum_{x\le s/(\log^2q)}\P(T_j=x)e^{\eta_a x^2/2}
+    \le \E e^{2T_j/(\log q)}\le \exp(O(s/(q\log q))).
+\]
+In the second, $x\ge 2$ and $\binom{a_j}{x}\le(ea_j/x)^x$, so
+\[
+    \sum_{s/(\log^2q)<x<s/(\log q)}\P(T_j=x)e^{\eta_a x^2/2}
+    \le \sum_{x\ge 2}(e^3(\log^2 q)/q)^x=O((\log^4 q)/q^2).
+\]
+Dropping the sum constraint gives
+\[
+ \begin{aligned}
+    \E\left[e^{\eta_a \sum_{j\ne i}T_j^2/2}
+       \ind_{\{\sum_{j\ne i}T_j=k-t_i\}}\right]
+    &\le\prod_{j\ne i}\sum_{x\le(1-9/(\log q))s}
+         \P(T_j=x)e^{\eta_a x^2/2}\\
+    &\le \left(e^{O(s/(q\log q))}+O((\log^4q)/q^2)+2s e^{-0.29s}\right)^{q-1}
+    =e^{o(s)}
+ \end{aligned}
+\]
+for $t_i\in I$. Rigidity and separation are increasing. By product correlation and a union bound over $e^{O(\log q)}$ choices of $k,i,t_i$,
+\[
+    \P_{p_a}(\text{not separated}\mid\text{rigid})
+    \le \P_{p_a}(\text{not separated})
+    \le\sum_{|k-s|\le w}\E V_k
+    \le e^{O(\log q)+(2-9+o(1))s}=o(1).
+\]
+
+The blocks partition the eligible pairs, so rigidity has probability $P_a$ and leaves independent binomial counts conditioned positive. For $Z'\sim\Bin(l,p_a)$ of mean $x=lp_a$ and vacancy probability $f=O(q^{-2})$,
+\[
+    \E[Z'\mid Z'>0]=\frac{x}{1-f},\qquad
+    \Var(Z'\mid Z'>0)=\frac{x+l(l-1)p_a^2}{1-f}-\frac{x^2}{(1-f)^2}
+       \le \frac{x}{1-f}.
+\]
+For the total count $M$, we sum over the independent blocks. Since $m/q^2=O(s\log q)=o(H_0)$,
+\[
+    \E[M\mid\text{rigid}]=A(a)p_a(1+O(q^{-2}))=m-(1+o(1))H_0,\qquad
+    \Var(M\mid\text{rigid})=O(m).
+\]
+Hence, by Chebyshev's inequality,
+\[
+    \P_{p_a}(M>m\mid\text{rigid})\le O(m/H_0^2)=o(1).
+\]
+Take the first $M$ eligible pairs in an independent uniform ordering. With $\P_m$ for the law of $G(n,m)$ and $E$ for rigidity and separation, monotonicity gives
+\[
+    \frac{\E X_a}{\E Z_a}=\P_m(E\mid\text{proper})
+    \ge \P_{p_a}(E,M\le m)
+    =P_a \P_{p_a}(E,M\le m\mid\text{rigid})
+    =P_a(1-o(1)).
+    \qedhere
+\]
+\end{proof}
+
+Suppose two admissible maps have $h$ cells of size at least $(1-10/(\log q))s$ and all others of size at most $10s/(\log q)$. The $h$ large cells, called \textbf{matched}, lie in distinct rows and columns for large $q$. We call their rows and columns, and the corresponding classes, \textbf{matched}.
+
+\begin{lemma}\label{lem:II-joint-rigidity}
+Uniformly for such pairs of maps with profiles $a,b$ and $0 \le h \le q/2$,
+\begin{equation}
+    \P_m(\text{both rigid} \mid \text{both proper})
+    \le P_aP_b \exp\{o(1)+O(hs (\log q)/q)\}. \label{sec:01-Colourability-threshold-15-wide-profiles:eq14-R5}
+\end{equation}
+\end{lemma}
+
+Blocks from different maps can intersect. We therefore need to know how conditioning on an edge in a block affects disjoint sets of trials within it.
+
+\begin{lemma}\label{lem:II-occupied}
+Let $S$ be a nonempty finite block of independent Bernoulli trials with a common success probability in $(0,1)$. Call the block \textbf{occupied} if at least one trial succeeds. Let $E$ denote occupancy and put $P_0=\P(E^c)$. For increasing functions $f,g$ of disjoint sets of entries in $S$,
+\begin{equation}\label{eq:occupied}
+    \Cov(f,g\mid E)=-\frac{P_0}{(1-P_0)^2}(\E f-f(0))(\E g-g(0)) \le 0 .
+\end{equation}
+In a finite independent union of such conditioned blocks, increasing functions of disjoint sets of entries also have nonpositive covariance.
+\end{lemma}
+
+\begin{proof}
+Since $f_1=f-f(0)$ and $g_1=g-g(0)$ vanish off $E$ and are independent before conditioning,
+\[
+    \Cov(f,g\mid E)=\frac{\E[f_1g_1]}{1-P_0}
+       -\frac{\E f_1 \E g_1}{(1-P_0)^2}
+       =-\frac{P_0 \E f_1 \E g_1}{(1-P_0)^2}.
+\]
+For independent conditioned blocks, let $Y$ consist of all but the last block. Averaging over the last preserves monotonicity and disjointness in $Y$, so by induction
+\[
+    \Cov(f,g)=\E[\Cov(f,g\mid Y)]+\Cov(\E[f\mid Y],\E[g\mid Y])\le 0.
+    \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:II-joint-rigidity}]
+On the $A'$ jointly eligible pairs, take independent edges with $p'=(m+H_0)/A'$ and put $\eta'=-\log(1-p')$. Let $M'$ count these edges and $E$ denote rigidity of both maps. By monotonicity,
+\[
+    \P_m(E\mid\text{both proper})\le
+    \frac{\P_{p'}(E)}{\P_{p'}(M'\ge m)}.
+\]
+The denominator tends to one since, by Chebyshev's inequality,
+\[
+    \P_{p'}(M'<m)\le\frac{m+H_0}{H_0^2}=o(1).
+\]
+Discard tests with matched targets. Restrict the remaining blocks to jointly eligible pairs, still indexing each by its centre and target. Write $\mathcal S,\mathcal T$ for the two families. Each remaining block loses at most $10s/(\log q)$ slots. For $S\in\mathcal S$, $T\in\mathcal T$,
+\[
+    r_S=e^{-\eta'|S|}=O(q^{-2}),\qquad r_T=e^{-\eta'|T|}=O(q^{-2}),
+\]
+and the intersection size satisfies
+\[
+    |S\cap T|\le\begin{cases}
+        10s/(\log q),&\text{same centre},\\
+        1,&\text{otherwise}.
+    \end{cases}
+\]
+Let $F$ be occupancy of all $S\in\mathcal S$ and $r_T^*=\P_{p'}(T\text{ empty}\mid F)$. Given $F$, unused slots stay independent. Since the $T$ are disjoint, Lemma~\ref{lem:II-occupied} gives
+\[
+    \P_{p'}(E)\le\P_{p'}(F)\P_{p'}(\text{all }T\text{ occupied}\mid F)
+    \le\prod_{S\in\mathcal S}(1-r_S)\prod_{T\in\mathcal T}(1-r_T^*).
+\]
+Given vacancy of $T$, $F$ requires occupancy of each $S\setminus T$. Thus Bayes' formula gives
+\[
+    \frac{r_T^*}{r_T}
+    =\frac{\P_{p'}(F\mid T\text{ empty})}{\P_{p'}(F)}
+    =\prod_{S\in\mathcal S}\frac{1-r_S e^{\eta'|S\cap T|}}{1-r_S}.
+\]
+Since $\eta'|S\cap T|=O(1)$ and the first blocks are disjoint, taking logarithms gives
+\[
+    -\log\frac{r_T^*}{r_T}
+    \le C\sum_{S\in\mathcal S}r_S\eta'|S\cap T|
+    \le C'q^{-2}\eta'|T|=O((\log q)/q^2).
+\]
+Multiplying the relative error by $r_T$ and summing over the second blocks gives
+\[
+    \sum_{T\in\mathcal T}\log\frac{1-r_T^*}{1-r_T}
+    \le\sum_{T\in\mathcal T}\frac{r_T-r_T^*}{1-r_T}
+    \le nq O((\log q)/q^4)=O(s(\log q)/q^2)=o(1).
+\]
+
+To compare with $P_a$, let $l_S,l'_S$ be the lengths of a first block before and after restriction to jointly eligible pairs. Put $x_S=\eta_a l_S$, $x'_S=\eta'l'_S$. Over all first blocks, including those discarded, $\sum_S l_S=A(a)$ and $\sum_S l'_S=A'$. Since $A(a)-A'=O(N/q)$,
+\[
+    p'-p_a=\frac{2H_0+p_a(A(a)-A')}{A'}=O(H_0/N+(\log q)/(sq)).
+\]
+As $-\log(1-p)/p$ has bounded derivative near zero, summing the changes in the exponents gives
+\[
+    \sum_S(x'_S-x_S)
+    =(m+H_0)\eta'/p'-(m-H_0)\eta_a/p_a=O(H_0+m(\log q)/(sq)).
+\]
+For the sum of absolute changes, use $l'_S\le l_S$ to obtain
+\[
+    \sum_S|x'_S-x_S|
+    \le A'|\eta'-\eta_a|+\eta_a(A(a)-A')=O(H_0+m/q).
+\]
+At most $hn$ tests were discarded, each with $|x'_S-x_S|=O(\log q)$. For $f(x)=\log(1-e^{-x})$, since $|l_S-s|\le 3\sqrt{s}$ and $(\log q)/\sqrt{s}\le 1$,
+\[
+    f'(x_S)=f'(\eta_a s)+O(q^{-2}(\log q)/\sqrt{s}),\qquad
+    f'(\eta_a s)=O(q^{-2}),\qquad -f(x_S)=O(q^{-2}).
+\]
+Concavity gives
+\[
+ \begin{aligned}
+    \log\frac{\prod_{S\in\mathcal S}(1-r_S)}{P_a}
+    &\le\sum_{S\in\mathcal S}f'(x_S)(x'_S-x_S)-\sum_{S\notin\mathcal S}f(x_S)\\
+    &\le f'(\eta_a s)\left(\sum_S(x'_S-x_S)+O(hn\log q)\right)
+      +\frac{C\log q}{q^2\sqrt{s}}\sum_S|x'_S-x_S|+O(hs/q)\\
+    &\le O(hs(\log q)/q)+O(H_0/q^2+(\log^2 q)/q+\sqrt{s}(\log^2 q)/q)
+ \end{aligned}
+\]
+where the last error is $o(1)$ since $m=O(q^2s\log q)$ and $s\le q\log^2 q$. With the same bound for the second family,
+\[
+    \frac{\P_m(E\mid\text{both proper})}{P_aP_b}
+    \le (1+o(1))\frac{\prod_{S\in\mathcal S}(1-r_S)}{P_a}
+         \frac{\prod_{T\in\mathcal T}(1-r_T)}{P_b}
+    \le e^{o(1)+O(hs(\log q)/q)}.
+\]
+In particular, we get the required upper bound $1+o(1)$ at $h=0$ in~\eqref{sec:01-Colourability-threshold-15-wide-profiles:eq14-R5}.
+\end{proof}
+
+\subsection{The second moment of the rigid count}\label{sec:01-Colourability-threshold-15-wide-matched}
+
+Keep $\log^2 q \le s \le q \log^2 q$ and $\beta s=2 \log q+O(1/(\log q))$, where $\beta=-\log(1-m/N)$. Recall that $Z$ counts proper maps with admissible sizes and $X$ counts those that are rigid and separated.
+
+\begin{lemma}
+For any fixed $\xi>0$,
+\begin{equation}
+    \log(\E Z/q!) \ge(1/2+\xi)s
+    \quad \Longrightarrow \quad
+    \E X^2 \le(1+o(1))(\E X)^2. \label{sec:01-Colourability-threshold-15-wide-matched:eq1-R6}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a pair in $X$, all intersections are small ($\le 10s/(\log q)$) or matched ($\ge(1-10/(\log q))s$), since the classes of either map are independent and have admissible sizes. The matched cells lie in distinct rows and columns. Let $Q_h(a,b)$ be the expected number of ordered pairs in $X$ with profiles $a,b$ and exactly $h$ matches. Then
+\[
+    \E X^2=\sum_{h=0}^q Q_h,\qquad \text{where}\quad Q_h=\sum_{a,b}Q_h(a,b).
+\]
+We use $\log 0=-\infty$ in upper bounds and distinguish four ranges for $h$. For $h>q/2$, our estimates allow a factor $q!$. This would be too large at one match when $s$ is near $\log^2 q$.
+
+\smallskip\noindent\emph{No matches.}
+Fix $a,b$ and average over independent uniform maps of these sizes. Keep the cap $\Omega$ and drop the separation conditions. We use the bounds on joint rigidity and the average of the properness ratio in~\eqref{sec:01-Colourability-threshold-15-wide-profiles:eq14-R5} and~\eqref{sec:01-Colourability-threshold-15-wide-tables:eq12-R2}. Thus
+\[
+ \begin{aligned}
+    Q_0(a,b)&\le (1+o(1))P_aP_b \E Z_a \E Z_b \E[R(U) \ind_\Omega]\\
+    &\le (1+o(1))P_aP_b \E Z_a \E Z_b
+    \le (1+o(1)) \E X_a \E X_b
+ \end{aligned}
+\]
+by~\eqref{sec:01-Colourability-threshold-15-wide-profiles:eq10-R4}. The error is uniform, so
+\[
+ Q_0\le (1+o(1))\sum_{a,b} \E X_a \E X_b=(1+o(1))(\E X)^2.
+\]
+
+\smallskip\noindent\emph{Partial matches with $1\le h\le q/2$.}
+Keep the profiles fixed and put $r=q-h$. Specify the matched positions and their exact sizes $u_i$, $1 \le i \le h$. Write $k_i,l_i$ for the row and column sizes at these positions. Put
+\[
+    d_i=s+w-u_i\quad\text{with}\quad 0 \le d_i \le 11s/(\log q),\qquad \text{and}\quad M=\sum_{i=1}^h u_i.
+\]
+Let $H$ be the event that the specified cells have the prescribed sizes, with no restriction on the other cells. Counting subsets in distinct rows and their images in distinct columns gives
+\[
+    \P(H)\le \frac{\prod_{i=1}^h \binom{k_i}{u_i}(l_i)_{u_i}}{(n)_M}.
+\]
+Put $f(x)=x+(1-x) \log(1-x)$. Since $|M-hs|\le 10hs/(\log q)$ and $f'$ is bounded on $[0,0.6]$, by Stirling we have
+\[
+ \begin{aligned}
+    \log((n)_M)&=M \log n-n f(M/n)+O(\log n)\\
+    &=M \log n-n f(h/q)+O(hs/(\log q)).
+ \end{aligned}
+\]
+For $x=l_i-u_i$, since $l_i \log(l_i/s)-l_i+s=O(w^2/s)=O(1)$,
+\[
+    \log((l_i)_{u_i})\le u_i \log s-s+O(\log q)+x(1+\log(s/x)).
+\]
+Use continuous values at zero. For the binomial factor we have
+\[
+ \log \binom{k_i}{k_i-u_i}\le (k_i-u_i) \log \frac{2es}{k_i-u_i}.
+\]
+Both $x$ and $k_i-u_i$ are at most $d_i$. We bound the two logarithmic terms in the same way. For $y\in\{x,k_i-u_i\}$,
+\[
+ y \log \frac{2es}{y}-2y \log \log q
+ \le \max_{z\ge0} z \log \frac{2es}{z \log^2 q}=\frac{2s}{\log^2 q}.
+\]
+Since $\log q\le s/(\log q)$, it follows that
+\[
+ \begin{aligned}
+ \log \P(H)&\le M \log s-hs-M \log n+n f(h/q)
+    +O \left(\frac{hs}{\log q}+\sum_{i=1}^h d_i \log \log q \right)\\
+ &=-M \log q-sr \log(q/r)
+    +O \left(\frac{hs}{\log q}+\sum_{i=1}^h d_i \log \log q \right).
+ \end{aligned}
+\]
+
+As before, $t$ is the slope and $u=e^t-1$ in~\eqref{sec:01-Colourability-threshold-15-wide-tables:eq12-R2}. For the row containing the $i$th match, the contribution to $tC$ is at most
+\[
+ t \left(\binom{u_i}{2}+\binom{k_i-u_i}{2}\right)
+ \le \frac{t}{2} \big(u_i^2+(k_i-u_i)^2 \big)
+ =u_i \log q+(u_i-s) \log q+O(s/(\log q))
+\]
+since $ts=2 \log q+O(1/(\log q))$ by~\eqref{sec:01-Colourability-threshold-15-wide-tables:eq12-R2}.
+Expose the full assignments in these rows. Given this information $\mathcal F$, the remaining $v=n-\sum_i k_i\ge n/3$ row points have a uniform matching to the remaining column points. We retain only the cap $\Omega'$ on this residual table, without conditioning on the number of large cells. Write $C'$ for its within-cell pair count and $R'_2,C'_2$ for its factorial sums. Each sum changes by $O(hs^2)$ out of $O(ns)$ and $n-v=O(hs)$, so
+\[
+ e'_0-e_0=\frac{R'_2 C'_2}{2(v)_2}-\frac{R_2 C_2}{2(n)_2}
+ =O \left(\frac{hs^2 ns}{n^2}+\frac{hs (ns)^2}{n^3}\right)=O(hs^2/q).
+\]
+Thus
+\[
+ \log \E[e^{tC'} \ind_{\Omega'}\mid \mathcal F]
+ \le u e'_0+O(J^2/v)
+ =u e_0+O(hs (\log q)/q+s (\log^2 q)/q)
+\]
+by the second line of~\eqref{sec:01-Colourability-threshold-15-wide-tables:eq3-R1}.
+
+There are at most $q^{2h}(2s+1)^h=e^{O(h \log q)}$ specifications since $\log n=O(\log q)$. For each, the term $-ue_0$ in the properness bound cancels the leading term of the last estimate. We use the bounds on properness and joint rigidity in~\eqref{sec:01-Colourability-threshold-15-wide-tables:eq12-R2} and~\eqref{sec:01-Colourability-threshold-15-wide-profiles:eq14-R5}. Thus
+\[
+ \begin{aligned}
+ \frac{Q_h(a,b)}{P_aP_b \E Z_a \E Z_b}
+ &\le e^{o(1)+O(hs (\log q)/q)}
+     \sum_H \E \left[\ind_H e^{t(C-C')-ue_0}
+       \E[e^{tC'} \ind_{\Omega'}\mid \mathcal F]\right]\\
+ &\le e^{O(h \log q+hs/(\log q))}
+    \max_H \left[\P(H) e^{M \log q+(\log q) \sum_{i=1}^h (u_i-s)}\right],
+ \end{aligned}
+\]
+since $hs (\log q)/q+s (\log^2 q)/q=o(hs/(\log q))$. Thus $\log(Q_h(a,b)/(P_aP_b \E Z_a \E Z_b))$ is at most the maximum over the specifications of
+\begin{equation}
+    -s r \log(q/r)+ (\log q) \sum_{i=1}^h(u_i-s)
+    +O \left(hs/(\log q)+\sum_{i=1}^h d_i \log \log q \right). \label{sec:01-Colourability-threshold-15-wide-matched:eq9-R7}
+\end{equation}
+
+For $h \le q/(\log^2 q)$, $r \log(q/r)=h+O(h/(\log^2 q))$. Fix a maximising specification and substitute $u_i-s=w-d_i$ in~\eqref{sec:01-Colourability-threshold-15-wide-matched:eq9-R7}. By the definition of $w$ in Section~\ref{app:rigid},
+\[
+ \begin{aligned}
+ \log \frac{Q_h(a,b)}{P_aP_b \E Z_a \E Z_b}
+ &\le -h(s-w \log q)+O(hs/(\log q))-(\log q-O(\log \log q)) \sum_i d_i\\
+ &\le \begin{cases}
+ -h(\log q)(\log \log q)/8+O(h \log q),&s\le 36 \log^2 q,\\
+ -hs/2+O(hs/(\log q)),&s\ge 36 \log^2 q.
+ \end{cases}
+ \end{aligned}
+\]
+For $q/(\log^2 q)<h \le q/2$, at most $q/(\log^4 q)=o(h)$ matched row sizes exceed $s+s/(4 \log q)$, and none exceed $s+s/(\log q)$. Since $r\log(q/r)\ge rh/q\ge h/2$, we have
+\[
+ \log \frac{Q_h(a,b)}{P_aP_b \E Z_a \E Z_b}
+ \le -hs/2+hs/4+qs/(\log^4q)+o(hs)=-(1/4+o(1))hs
+\]
+by~\eqref{sec:01-Colourability-threshold-15-wide-matched:eq9-R7}. Thus even when $s/(\log^2 q)\to1$, for some $c>0$,
+\[
+ \begin{aligned}
+ \sum_{1\le h\le q/2} Q_h
+ &\le \sum_{a,b} P_aP_b \E Z_a \E Z_b
+    \sum_{h\ge 1}\left(e^{-ch(\log q)(\log \log q)}+e^{-chs}\right)\\
+ &=o(1)\left(\sum_a P_a \E Z_a\right)^2=o((\E X)^2)
+ \end{aligned}
+\]
+by~\eqref{sec:01-Colourability-threshold-15-wide-profiles:eq10-R4}.
+
+\smallskip\noindent\emph{Partial matches with $q/2<h<q$.}
+Here $1 \le r=q-h<q/2$. Fix the first map $\sigma$ and condition on its properness. On its eligible edges, use the independent probability $p=m/A(a)$, with $\eta=-\log(1-p)$ so that $\eta s=2 \log q+O(1/(\log q))$. Let $M$ count the edges. Since $m$ is a binomial mode, for any nonnegative count $Y$,
+\[
+ \E_p[Y\mid M=m]\le \frac{\E_p Y}{\P_p(M=m)}
+ \le (A(a)+1)\E_p Y=e^{O(\log q)}\E_p Y.
+\]
+Discard rigidity and fix one of the $\binom{q}{r}^2(q-r)!=q! \binom{q}{r}/r!\le q!q^r$ choices of matched positions. Let $T,T'$ be the totals in the unmatched rows and columns, respectively. By the width bound and Cauchy--Schwarz,
+\[
+    \max(|T-rs|,|T'-rs|)\le \min(rw,\sqrt{r \max(D_a,D_b)})
+     \le E_r=\min(rw,\sqrt{rn/\sqrt{\log q}}).
+\]
+
+From the matched rows, let $a_0$ vertices go to other matched columns and $b_0$ to unmatched columns. Let $c_0$ vertices from unmatched rows go to matched columns. Then
+\[
+    T'=T+b_0-c_0,\qquad \text{so}\quad |b_0-c_0|=|T'-T|\le 2E_r.
+\]
+Each newcomer to a matched column needs all edges to at least $(1-10/(\log q))s$ retained vertices there to be absent. These pairs are distinct and eligible under $\sigma$. Counting the three sets and the destinations of the $a_0+c_0$ newcomers, then multiplying by the probability of the required absences, gives at most
+\[
+ \begin{aligned}
+ &\binom{n}{a_0}q^{a_0} \binom{n}{b_0} \binom{T}{c_0}q^{c_0}
+    e^{-\eta (1-10/(\log q))s(a_0+c_0)}\\
+ &\qquad\le \binom{n}{a_0} \binom{n}{b_0} \binom{T}{c_0}(K/q)^{a_0+c_0}
+ \end{aligned}
+\]
+for a fixed $K$.
+
+Assign the remaining $T'$ vertices independently and uniformly to the $r$ unmatched columns and multiply by $r^{T'}$. Given admissible column sizes $l_j$, the matching is uniform, with row sizes at most $2s$. The tangent at $s$ gives
+\[
+    \sum_j \binom{l_j}{2}\ge r \binom{s}{2}+(s-1/2)(T'-rs)
+      \ge r s(s-1)/2-O(sE_r).
+\]
+The number of further required absences, all disjoint from the earlier tests, is
+\[
+ \sum_j \left(\binom{l_j}{2}-\sum_i \binom{U_{ij}}{2}\right)
+ =\sum_j \binom{l_j}{2}-C'',\qquad \text{where}\quad C''=\sum_{i,j} \binom{U_{ij}}{2}
+\]
+and $j$ ranges over the unmatched columns. Write $\Omega'$ for the cap on these columns. Pad the list of column sizes by zeros to apply~\eqref{sec:01-Colourability-threshold-15-wide-tables:eq3-R1}. Since $C''\le 5sT'/(\log q)$ on $\Omega'$,
+\[
+ \log \E[e^{\eta C''} \ind_{\Omega'}]
+ \le \min \left(Ks \log q,\frac{5\eta sT'}{\log q}\right)=O(s \min(r,\log q))
+\]
+for $K$ large enough, by the first line of~\eqref{sec:01-Colourability-threshold-15-wide-tables:eq3-R1}.
+Thus the log weight of the final assignment satisfies
+\[
+ \begin{aligned}
+ &\log \left(r^{T'} \E \left[e^{-\eta(\sum_j \binom{l_j}{2}-C'')} \ind_{\Omega'}\right]\right)\\
+ &\qquad=T'\log r-\eta \sum_j \binom{l_j}{2}+\log \E[e^{\eta C''} \ind_{\Omega'}]\\
+ &\qquad\le -sr \log(q/r)+O((\log q) E_r+sr/(\log q)+s \min(r,\log q)).
+ \end{aligned}
+\]
+The same bound holds for the log of the average weight over admissible column sizes since it is uniform in these sizes.
+
+Summing over $a_0$ gives
+\[
+    \sum_{a_0=0}^n \binom{n}{a_0}(K/q)^{a_0}=(1+K/q)^n=e^{O(s)}.
+\]
+For $|b_0-c_0|\le 2E_r$, successive ratios give $\binom{n}{b_0} \le n^{2E_r} \binom{n}{c_0}$. Using the square of the exponential series, we have
+\[
+ \begin{aligned}
+ \sum_{|b_0-c_0|\le 2E_r} \binom{n}{b_0} \binom{T}{c_0}(K/q)^{c_0}
+ &\le (n+1)n^{2E_r} \sum_{j \ge 0} \frac{(KnT/q)^j}{(j!)^2}\\
+ &\le (n+1)n^{2E_r} \exp(2 \sqrt{KnT/q})\\
+ &\le \exp\{O(\log q+(\log q) E_r+s \sqrt{r})\}.
+ \end{aligned}
+\]
+For $r\le q/(\log q)^{1/4}$, use $(\log q)w\le s$, and otherwise use the second bound on $E_r$. Then
+\[
+ \frac{(\log q) E_r}{sr \log(q/r)}
+ \le \begin{cases}
+  1/\log(q/r), & r\le q/(\log q)^{1/4},\\
+  \dfrac{(\log q)^{3/4} \sqrt{q/r}}{\sqrt{s} \log 2}
+  \le \dfrac{(\log q)^{-1/8}}{\log 2},& r>q/(\log q)^{1/4}
+ \end{cases}
+ =o(1).
+\]
+Also, since $\log(q/r)\sim \log q$ for $r\le \log^2 q$,
+\[
+ \frac{\sqrt{r}+\min(r,\log q)}{r \log(q/r)}
+ \le \begin{cases}
+    2/\log(q/r),&r\le \log^2 q,\\
+    2/(\sqrt{r} \log 2),&r>\log^2 q
+ \end{cases}
+ =o(1).
+\]
+The position term $r \log q$ apart from $\log(q!)$ is negligible since $s\ge\log^2 q$. By concavity, $r \log(q/r)\ge \min(\log q,(q/2) \log 2)=\log q$ for large $q$. Conditioning on $m$ edges and summing over proper first maps gives
+\[
+ \begin{aligned}
+ \frac{\sum_{q/2<h<q} Q_h}{(\E X)^2}
+ &\le \frac{q! \E Z}{(\E X)^2} e^{O(\log q)}
+       \sum_{1\le r<q/2} q^r \exp\{-(1-o(1))sr \log(q/r)\}\\
+ &\le \frac{q! \E Z}{(\E X)^2}\exp\{-(1-o(1))s\log q\}\\
+ &\le\exp\{(1/2-\xi+o(1))s-(1-o(1))s\log q\}=o(1),
+ \end{aligned}
+\]
+where we used
+\[
+ \E X=\sum_a \E X_a\ge (1-o(1))\sum_a P_a \E Z_a
+ \ge e^{-s/2+o(s)} \E Z\qquad \text{and}\quad \frac{q!}{\E Z}\le e^{-(1/2+\xi)s}
+\]
+by the first-moment bound and the hypothesis in~\eqref{sec:01-Colourability-threshold-15-wide-profiles:eq10-R4} and~\eqref{sec:01-Colourability-threshold-15-wide-matched:eq1-R6}.
+
+\smallskip\noindent\emph{All classes matched.}
+On the realised family in $X$, matching all classes is an equivalence relation. Each class matches itself and the relation is symmetric. If $A,B$ and $B,C$ are matched pairs of classes, then
+\[
+ |A\cap C|\ge |A\cap B|+|B\cap C|-|B|
+ \ge 2(1-10/(\log q))s-(s+w)>10s/(\log q),
+\]
+so separation forces a match. In each equivalence class, group the maps by matching permutation to a representative. Within one group, all classes match with their own labels. Writing $N_\pi$ for the group sizes gives
+\[
+ \Big(\sum_\pi N_\pi\Big)^2\le q!\sum_\pi N_\pi^2.
+\]
+It suffices to count pairs matched with their original labels and multiply the result by $q!$ once. We never relabel a rigid map.
+
+For such a pair $\sigma,\tau$, write
+\[
+ D=\{x:\sigma(x)\ne\tau(x)\},\qquad k=|D|,\qquad
+ D_-=\{x\in D:\tau(x)<\sigma(x)\}.
+\]
+Interchanging $\sigma,\tau$ replaces $|D_-|$ by $k-|D_-|$. Thus in the total ordered count at distance $k\ge 1$,
+\[
+ \sum_{\sigma,\tau}1\le 2\sum_{\sigma,\tau}\ind_{\{|D_-|\ge k/2\}}.
+\]
+Fix a proper first map $\sigma$ and use $p,\eta$ as in the preceding case. Specify $D$ and the new labels. Properness of $\tau$ requires absence of all edges from each mover to the unchanged members of its destination. As above, this has probability at most $(K/q^2)^k$. Unchanged vertices still require their original outgoing rigidity blocks, where the source is the larger label. These blocks are disjoint. At most $kq$ blocks are omitted from the full product at $p$, which we estimate as in~\eqref{sec:01-Colourability-threshold-15-wide-profiles:eq10-R4}. Thus
+\[
+ \prod_{x\notin D} \prod_{j<\sigma(x)}(1-(1-p)^{a_j})
+ \le e^{-s/2+o(s)}(1-O(q^{-2}))^{-kq}
+ =e^{-s/2+o(s)+O(k/q)}.
+\]
+These requirements and the absences use only pairs with at least one endpoint outside $D$. The former are increasing and the latter decreasing, so their joint probability is at most the product by the product correlation inequality.
+
+For $x\in D_-$, rigidity of $\sigma$ requires an old neighbour of colour $\tau(x)$. That neighbour must be in $D$ by properness of $\tau$. This uses only internal edges of $D$. The tests for different downward movers are disjoint because each pair is directed from the higher \emph{old} label. Thus the probability of all the necessary conditions for these destinations is at most
+\[
+ \exp\{-s/2+o(s)+O(k/q)\}
+ \left(\frac{K}{q^2}\right)^k
+ \prod_{x\in D_-}\left(1-(1-p)^{|D\cap\sigma^{-1}(\tau(x))|}\right).
+\]
+For each downward mover, summing over the lower labels gives
+\[
+    \sum_{j<\sigma(x)}
+    \big(1-(1-p)^{|D \cap \sigma^{-1}(j)|} \big)
+    \le \min\left(q,p\sum_{j<\sigma(x)}|D \cap \sigma^{-1}(j)|\right)\le \min(q,pk).
+\]
+We need no assumption that $p$ times the maximum number leaving a class tends to zero. The external bound is uniform over admissible assignments, so we may sum over all destinations, grouping by the number of downward moves.
+\[
+ \begin{aligned}
+ &\sum_{\substack{\tau:\{x:\tau(x)\ne \sigma(x)\}=D\\ |D_-|\ge k/2}}
+    \prod_{x\in D_-}\left(1-(1-p)^{|D\cap\sigma^{-1}(\tau(x))|}\right)\\
+ &\qquad\le \sum_{j=\lceil k/2\rceil}^k \binom{k}{j} q^{k-j}\min(q,pk)^j
+ \le 2^k q^k \min(1,pk/q)^{k/2}
+ \le 2^k q^k(pk/q)^{k/2}.
+ \end{aligned}
+\]
+For $pk\ge q$, even the trivial count $q^k$ suffices.
+
+For fixed $\sigma$, count its diagonal term and twice the terms with at least half the moves downward. Before conditioning on the edge count, the extra factor beyond $\exp(-s/2+o(s))$ is at most
+\begin{equation}
+ \begin{aligned}
+    1+2 \sum_{k=1}^n \binom{n}{k} (K'/q)^k(pk/q)^{k/2}
+    &\le 1+2 \sum_{k=1}^n (K''s \sqrt{p/q}/\sqrt{k})^k\\
+    &\le \exp(O(1+s^2p/q))=e^{o(s)}.
+ \end{aligned}
+ \label{sec:01-Colourability-threshold-15-wide-matched:eq18-R8}
+\end{equation}
+Indeed, $\binom{n}{k}\le (en/k)^k$ and $s^2p/q=O(s (\log q)/q)=o(s)$. For $z=K''s \sqrt{p/q}$, by $k!\le k^k$ and Cauchy--Schwarz,
+\[
+ \Big(\sum_{k\ge1}(z/\sqrt{k})^k\Big)^2
+ \le \Big(\sum_{k\ge1}\frac{z^k}{\sqrt{k!}}\Big)^2
+ \le \Big(\sum_{k\ge1}2^{-k}\Big)\sum_{k\ge1}\frac{(2z^2)^k}{k!}
+ =e^{2z^2}-1.
+\]
+Conditioning on $m$ edges multiplies the bound by at most $e^{O(\log q)}$. Summing over proper first maps and allowing for the matching permutations, we have
+\[
+    \frac{Q_q}{(\E X)^2}\le
+    \frac{q! \E Z}{(\E X)^2} e^{-s/2+o(s)+O(\log q)}
+    \le \frac{q!}{\E Z} e^{s/2+o(s)} \le e^{-\xi s+o(s)}.
+\]
+This completes~\eqref{sec:01-Colourability-threshold-15-wide-matched:eq1-R6}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:wide} for $\log^2 q \le s \le q \log^2 q$]
+Fix $\eps>0$ and take $m=\lfloor n(D(n,q)-\eps)/2 \rfloor$. By Lemma~\ref{lem:location}, $D(n,q)=\mathcal D(T_*)+o(1)$ with $T_*=2\log q+O((\log \log q)/s)$. Since $B_0/(n-1)=1+O(1/q)$,
+\[
+  \frac{m}{N} =\frac{B_0}{n-1}(1-e^{-T_*/s})+O(1/n)
+  =1-e^{-T_*/s}+O\Big(\frac{\log q}{sq}+\frac{1}{n}\Big).
+\]
+Substituting in $\beta=-\log(1-m/N)$ gives
+\[
+  \beta s=T_*+O((\log q)/q+s/n)=2\log q+O(1/(\log q)).
+\]
+Thus $m$ satisfies the hypothesis on $\beta$. We estimate the first moment using~\eqref{sec:01-Colourability-threshold-15-wide-profiles:eq4-R3} and~\eqref{sec:01-Colourability-threshold-15-uniform:eq8-13}.
+\[
+ \log(\E Z/q!)=\Phi+O(\log q)
+ =\tfrac{s}{2}(1+\mathcal D(T_*)-d+o(1))=(1/2+\eps/2+o(1))s .
+\]
+Here $\log q=o(s)$ and rounding $m$ changes $d$ by at most $2/n$. Take $\xi=\eps/4$ in~\eqref{sec:01-Colourability-threshold-15-wide-matched:eq1-R6}. We have $\E X>0$ by~\eqref{sec:01-Colourability-threshold-15-wide-profiles:eq10-R4}. Hence
+\[
+ \P(\chi(G(n,m))\le q)\ge \P(X>0)\ge \frac{(\E X)^2}{\E X^2}=1-o(1).
+\]
+
+In a random ordering of the pairs, the event $\{\chi(G(n,m))>q\}$ increases with $m$. For $m_1\le m_2$,
+\[
+ \P(\chi(G(n,m_1))>q)\le \P(\chi(G(n,m_2))>q).
+\]
+Thus the lower bound and Lemma~\ref{lem:II-one-move} give both implications of Theorem~\ref{th:wide} for $G(n,m)$ on this range. Let $M$ count the edges of $G(n,p)$ at $d=D(n,q)\pm\eps$. Since $M\sim \Bin(N,p)$,
+\[
+ \E(2M/n)=d,\qquad \Var(2M/n)=\frac{2d(1-p)}{n}=O((\log q)/s).
+\]
+Hence, by Chebyshev's inequality,
+\[
+ \P(|2M/n-d|>\eps/2)
+ \le \frac{4}{\eps^2} \Var(2M/n)
+ =o(1).
+\]
+Given $M=k$, the graph has the law of $G(n,k)$. With
+$m_-=\lfloor n(D(n,q)-\eps/2)/2\rfloor$ and $m_+=\lceil n(D(n,q)+\eps/2)/2\rceil$, monotonicity gives
+\[
+ \begin{aligned}
+ d=D(n,q)-\eps:\quad
+ \P(\chi(G(n,p))>q)&\le \P(M>m_-)+\P(\chi(G(n,m_-))>q)=o(1),\\
+ d=D(n,q)+\eps:\quad
+ \P(\chi(G(n,p))\le q)&\le \P(M<m_+)+\P(\chi(G(n,m_+))\le q)=o(1).
+ \end{aligned}
+\]
+Since $\eps>0$ is arbitrary, for each fixed $0<\gamma<1$,
+\[
+    d_{n,q}(\gamma)=D(n,q)+o(1),\qquad d^p_{n,q}(\gamma)=D(n,q)+o(1).
+    \qedhere
+\]
+\end{proof}

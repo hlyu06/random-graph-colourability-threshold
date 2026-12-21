@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype}
+\usepackage[hmargin=22mm,vmargin=20mm]{geometry}
+\usepackage{booktabs,mathtools,mathrsfs}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+\usepackage{bookmark}
+% Leave room above equation numbers for the first line of a long display.
+\AddToHook{env/equation/begin}{\renewcommand{\HyperRaiseLinkDefault}{4\baselineskip}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\ind}{\boldsymbol{1}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\Poi}{\operatorname{Poisson}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\raggedbottom
+% Keep the AMS section layout with a bold title and number.
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {1.65\linespacing\@plus .4\linespacing\@minus .15\linespacing}%
+  {.55\linespacing}%
+  {\normalfont\large\bfseries\centering\let\@secnumfont\bfseries}}
+\renewcommand{\contentsnamefont}{\normalfont\large\bfseries}
+\makeatother
+
+% Uniform spacing for the displayed calculations.
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4pt plus 1.5pt minus 1pt}%
+  \setlength{\belowdisplayskip}{\abovedisplayskip}%
+  \setlength{\abovedisplayshortskip}{0pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{0pt plus 1pt minus 1pt}%
+  \setlength{\jot}{2pt}%
+}
+\pdfstringdefDisableCommands{\def\alpha{alpha}\def\mu{mu}\def\phi{phi}\def\chi{chi}\def\theta{theta}\def\log{log }\def\sqrt#1{sqrt(#1)}\def\ll{ << }\def\gg{ >> }\def\to{ to }\def\infty{infinity}\def\sim{ ~ }\def\cG{G}\def\eps{epsilon}\def\le{ <= }\def\ge{ >= }}
+
+\title[The colourability threshold of a random graph]{The colourability threshold of a random graph with a growing number of colours}
+\author{Hongyi Lyu}
+\date{21 December 2026}
+\thanks{I made extensive use of AI tools, including ChatGPT and OpenAI Codex, in this research. They contributed to mathematical exploration, the development of ideas and proofs, and the preparation and revision of the manuscript. I take responsibility for the content of this paper.}
+\hypersetup{pdfauthor={Hongyi Lyu},pdftitle={The colourability threshold of a random graph with a growing number of colours},pdfsubject={Research draft}}
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdfinfo{/CreationDate (D:20261221065728+11'00') /ModDate (D:20261221065728+11'00')}
+\fi
+\begin{document}
+% Load the operator font and its script sizes before microtype expands them.
+\renewcommand{\bibliofont}{\small}
+\begingroup
+  \bibliofont\fontencoding{OT1}\selectfont
+  \fontsize{6}{7}\selectfont\fontsize{5}{6}\selectfont
+\endgroup
+\input{introduction}
+\input{proof}
+\input{proofs/rigid}
+\input{proofs/fine-table}
+\input{proofs/weights}
+\input{proofs/nearby}
+\input{proofs/finish}
+
+\section{An upper bound for a fixed number of colours}\label{sec:fixed}
+
+Here we first let $n$ tend to infinity with $q$ fixed. We use the trial law of Ayre, Coja-Oghlan and Greenhill~\cite[(5.1), (5.6)--(5.7)]{ACG}. We retain one more term in the missing-colour calculation of~\cite[proof supplement, ER I, (9)--(11)]{ER}.
+
+\begin{proposition}\label{prop:trial}
+Fix $\eps>0$ and put
+\[
+   d_\eps=d_*(q)+\frac{(\log q)/3+7/12+\eps}{q}.
+\]
+For every sufficiently large fixed $q$, the graph $G(n,d_\eps/n)$ is whp not $q$-colourable.
+\end{proposition}
+
+\begin{proof}
+It suffices to find a negative trial value at a degree strictly below $d_\eps$. We evaluate the trial for general $\eps>0$. Let $D$ have law $\Poi(d_\eps)$. Given $D$, make $D$ independent draws. With probability $A=1-1/(2q)$ a draw gives a uniform colour in $[q]$, and otherwise it gives no colour. Thus each colour has probability $A/q$. Let $Z$ be the conditional probability given $D$ that some colour is missing. For the trial law concentrated at $1-A=1/(2q)$, the functional of Ayre, Coja-Oghlan and Greenhill~\cite[(1.9)--(1.10)]{ACG} equals
+\[
+   \E \log Z-\frac{d_\eps}{2} \log(1-A^2/q).
+\]
+Put $H_j=\binom{q}{j}(1-jA/q)^D$, $R=H_2/H_1$ and $S=H_3/H_1$. Then
+\[
+ \frac{H_j}{H_1}=\frac{\binom{q}{j}}{q}(1-(j-1)v)^D,\qquad\text{where}\qquad v=\frac{A}{q-A}.
+\]
+In particular, taking $j=2$ gives
+\[
+ R=\frac{q-1}{2}(1-v)^D.
+\]
+The Bonferroni inequalities give
+\[
+    1-R+S-H_4/H_1\le Z/H_1\le 1-R+S .
+\]
+For $j=3,4$, the inequality $1-(j-1)v\le(1-v)^{j-1}$ gives $H_j/H_1=O(R^{j-1})$. For $R\le1/2$, we have $Z/H_1\ge1-R$, so
+\[
+ \log(Z/H_1)=\log(1-R+S+O(R^3))=-R+S-R^2/2+O(R^3).
+\]
+For $R>1/2$, considering one missing colour and then all $q$ gives
+\[
+ \frac{1}{q}\le\frac{Z}{H_1}\le1.
+\]
+Thus the error in the same expansion satisfies
+\[
+ |\log(Z/H_1)+R-S+R^2/2|\le \log q+O(R+R^2)=O((\log q)R^3).
+\]
+By the Poisson generating function,
+\[
+    \E R^j=\left(\frac{q-1}{2}\right)^j
+       \exp\{d_\eps((1-v)^j-1)\},\qquad
+    \E S=\frac{(q-1)(q-2)}{6}e^{-2d_\eps v}.
+\]
+Since $d_\eps v=2\log q-1/q+O((\log q)/q^2)$, we have
+\[
+ \begin{aligned}
+    \E R&=\frac{1-1/q}{2q}e^{1/q+O((\log q)/q^2)}
+         =\frac{1}{2q}+O\left(\frac{\log q}{q^3}\right),\\
+    \E S&=\frac{1}{6q^2}+O(q^{-3}),\qquad
+    \E R^2=\frac{1}{4q^2}+O\left(\frac{\log q}{q^3}\right),\qquad \E R^3=O(q^{-3}).
+ \end{aligned}
+\]
+Taking expectations in the two ranges of $R$ and combining the error bounds, we obtain
+\[
+ \begin{aligned}
+    \E \log(Z/H_1)&=-\E R+\E S-\frac{1}{2}\E R^2+O((\log q)\E R^3)\\
+      &=-\frac{1}{2q}+\frac{1}{24q^2}+O\left(\frac{\log q}{q^3}\right).
+ \end{aligned}
+\]
+Since $\E \log H_1=\log q+d_\eps \log(1-A/q)$ and
+\[
+    \log(1-A/q)-\frac{1}{2} \log(1-A^2/q)
+       =-\frac{1}{2q}-\frac{1}{4q^2}-\frac{1}{24q^3}+O(q^{-4}),
+\]
+the trial value is
+\[
+ \begin{aligned}
+ &\E\log(Z/H_1)+\log q+d_\eps
+ \left(\log(1-A/q)-\frac{1}{2}\log(1-A^2/q)\right)\\
+ &\quad=-\frac{d_\eps-d_*(q)}{2q}
+   +\frac{1}{q^2}\left(\frac{\log q}{6}+\frac{7}{24}\right)+O\left(\frac{\log q}{q^3}\right)
+   =-\frac{\eps}{2q^2}+o(q^{-2}).
+ \end{aligned}
+\]
+At $d_{\eps/2}<d_\eps$, replacing $\eps$ by $\eps/2$ gives the trial value
+\[
+ -\frac{\eps}{4q^2}+o(q^{-2})<0.
+\]
+Thus the infimum over degrees is at most $d_{\eps/2}$ by~\cite[(1.10)]{ACG}. The assertion follows from~\cite[Theorem~1.3]{ACG}.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Suppose again that $q \to \infty$. For fixed $0<\gamma<1$, let $m_\gamma=nd_{n,q}(\gamma)/2$ be the $\gamma$-quantile of the first failure time $\tau_q$. How does the shift of the median $m_{1/2}$ from $nd_*/2$ compare with the width of the transition?
+
+\subsection{The location of the threshold}
+If $q \log q=o(\sqrt{n})$, then $m_\gamma=nd_*/2+o(n)$ by Theorem~\ref{th:gap}\textup{(i)}. More generally, suppose that $q \log q/\sqrt{n} \to x \in [0,\infty)$. Then $q^2 \log q=o(n)$. By Theorem~\ref{th:finite}, the failure quantile at level $\gamma$ in both models is $d_*-2x^2+o(1)$ in average degree. In terms of edges,
+\[
+    m_\gamma=\frac{n}{2}d_*-(q \log q)^2+o(n)=\frac{n}{2}d_*-x^2 n+o(n).
+\]
+In particular, when $q \log q \sim \sqrt{n}$, the median is $m_{1/2}=nd_*/2-n+o(n)$.
+
+\subsection{The width of the transition}
+Since the correction $-x^2 n$ is independent of $\gamma$, it cancels in the difference between two quantiles. In fact, for fixed $0<\gamma_1<\gamma_2<1$, Theorem~\ref{th:wide} gives
+\[
+    m_{\gamma_2}-m_{\gamma_1}
+    =\frac{n}{2} \left(d_{n,q}(\gamma_2)-d_{n,q}(\gamma_1)\right)=o(n)
+\]
+throughout the range $n/q \ge \log^2 q$. When $q \log q \sim \sqrt{n}$, the median thus falls $n+o(n)$ edges below $nd_*/2$, while the transition has width $o(n)$.
+
+For fixed $q \ge 3$, Liu~\cite[Theorem 1.2]{Liu} gives $m_{\gamma_2}-m_{\gamma_1}=O(n^{2/3})$. The implied constant may depend on $q$, so we cannot apply this estimate directly when $q \to \infty$.
+
+\subsection{Fluctuations in the number of edges}
+Passing from $G(n,m)$ to $G(n,p)$ introduces a second source of variation. Let $M \sim \Bin(N,p)$ be independent of the random ordering of the pairs. Taking the first $M$ pairs gives $G(n,p)$, so
+\[
+    \P(\chi(G(n,p))>q)=\P(\tau_q \le M)
+    =\sum_{m=0}^N \P(\tau_q \le m) \binom{N}{m}p^m(1-p)^{N-m}.
+\]
+For $d=(n-1)p$, the standard deviation of the average degree is
+\[
+    \sd(2M/n)=\frac{2}{n} \sqrt{Np(1-p)}
+    =\sqrt{\frac{2d}{n} \left(1-\frac{d}{n-1}\right)}.
+\]
+When $q^2 \log q=o(n)$ and $d \sim 2q \log q$, this is asymptotic to $2 \sqrt{q \log q/n}$. For example, if $n=q^3$, it is asymptotic to $2 \sqrt{\log q}/q$, which tends to zero but exceeds $1/q$.
+
+Now suppose that $q \log q \sim \sqrt{n}$ and choose $p$ so that $Np=m_{1/2}$. Then $Np \sim nq \log q \sim n^{3/2}$ and $p=o(1)$, so
+\[
+    \sd(M)=\sqrt{Np(1-p)} \sim n^{3/4}.
+\]
+The bound $o(n)$ does not tell us whether the width in $G(n,m)$ is negligible compared with these fluctuations. When $q \log q \sim \sqrt{n}$, do we have
+\[
+    m_{\gamma_2}-m_{\gamma_1}=o(n^{3/4})
+\]
+for every fixed $0<\gamma_1<\gamma_2<1$?
+
+\clearpage
+\input{references}
+\end{document}

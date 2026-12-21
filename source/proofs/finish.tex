@@ -1,0 +1,392 @@
+\section{The second moment for large classes}\label{app:quantile}
+
+We complete the lower bound for $s>q\log^2 q$ by applying the second moment method to the weighted count of retained colourings. We consider separately pairs with small intersections, partial matches and complete matches.
+
+\subsection{The number of edges}
+
+For $s>q\log^2 q$, take the shrinking displacement
+\[
+    \eps=\frac{1}{2\sqrt{\log q}},\qquad m=\left\lfloor \frac{n}{2}(D(n,q)-\eps)\right\rfloor,\qquad d=2m/n.
+\]
+By Corollary~\ref{cor:location}, $d=d_*+O(1)$ since $(q\log q)^2/n<1$. In $G(n,p_0)$ with $p_0=m/N$, write $M$ for the edge count and $\E_0$ for expectation. Use $p_1,p_2,r$ from~\eqref{eq:odds}. The maps in $\Sigma$ have one fixed ordered profile $(s_i)$. Set the retained weights of Lemma~\ref{lem:retain} to zero for improper maps. We count
+\begin{equation}\label{eq:sum}
+    Y=\ind_{\{M\le m+\eps n/8\}} r^{M-m}
+        \sum_{\sigma\in\Sigma} \bar W_\sigma .
+\end{equation}
+The cutoff bounds the factor $r^{M-m}$ for complete matches, even when the matching permutes the colours. It lies many standard deviations above the mean, since
+\[
+   \frac{\sd(M)}{\eps n/8}\le \frac{8\sqrt m}{\eps n}=O\left(\frac{\log q}{\sqrt{s}}\right)
+     =O(q^{-1/2}).
+\]
+
+For $j=1,2$ fixed maps, let $J_j$ count their jointly eligible pairs. Under $\E_{p_j}$ only these pairs can be edges, independently with probability $p_j$. Write $I$ for the event that all the maps are proper. For any nonnegative statistic $Z$, comparison of the probabilities of each graph gives
+\begin{equation}\label{eq:change}
+    \E_0[\ind_I r^{j(M-m)}Z]=D_j(J_j)\E_{p_j}Z,\quad\text{where}\quad
+    D_j(J)=r^{-jm}(1-p_0)^N(1-p_j)^{-J}.
+\end{equation}
+Indeed, the weighted masses agree in~\eqref{eq:change}. For each graph with $k$ edges on which $I$ holds, we have
+\[
+ (1-p_0)^N\left(\frac{p_0}{1-p_0}\right)^k r^{j(k-m)}
+ = D_j(J_j)p_j^k(1-p_j)^{J_j-k}.
+\]
+
+\begin{lemma}\label{lem:first}
+With $c$ as in Lemma~\ref{lem:mean} and $J_1=(n^2-\sum_i s_i^2)/2$,
+\[
+    \E_0Y=(1+o(1))|\Sigma|D_1(J_1)c,\qquad\text{and}\qquad
+    \log \E_0Y=(1+\eps)s/2+O(s/(\log q)).
+\]
+\end{lemma}
+
+\begin{proof}
+Under the one-map law at $p_1$, we have $J_1p_1\le m$. Tilting the odds by $e^{1/\sqrt m}$ and applying Lemma~\ref{lem:mean} gives
+\[
+ \begin{aligned}
+    \frac{\E_{p_1}[e^{(M-m)/\sqrt m} W_\sigma]}{c}
+    &=e^{-\sqrt m}\big(1+p_1(e^{1/\sqrt m}-1)\big)^{J_1}
+        \frac{\E_{p_1^+} W_\sigma}{c}\\
+    &\le (1+o(1))\exp\{-\sqrt m+m(e^{1/\sqrt m}-1)\}=O(1).
+ \end{aligned}
+\]
+Thus
+\[
+    \E_{p_1}[\ind_{\{M>m+\eps n/8\}} W_\sigma]
+       \le e^{-\eps n/(8\sqrt{m})} \E_{p_1}[e^{(M-m)/\sqrt{m}} W_\sigma]
+       =o(c).
+\]
+Since $\E_{p_1}(W_\sigma-\bar{W}_\sigma)=o(c)$ by Lemma~\ref{lem:retain},
+\[
+    \E_0Y=D_1(J_1) \sum_{\sigma \in \Sigma}
+       \E_{p_1}[\ind_{\{M \le m+\eps n/8\}} \bar{W}_\sigma]
+       =(1+o(1))|\Sigma|D_1(J_1)c
+\]
+by~\eqref{eq:change}.
+
+For the logarithmic estimate, take $j=1$ and $Z=\ind_{\{M=m\}}$ in~\eqref{eq:change}. With $g(x)=\log((x)_m)$,
+\[
+    D_1(J_1)=e^{g(J_1)-g(N)}
+       \frac{\P(\Bin(N,p_0)=m)}{\P(\Bin(J_1,p_1)=m)} .
+\]
+Since $0 \le m-J_1p_1=(A_*-J_1)p_1=O(qp_1)=o(1)$, both masses are asymptotic to $(2\pi m)^{-1/2}$ by Stirling. To replace $J_1$ by $A_*$ in the exponent, note that
+\[
+    0 \le g(A_*)-g(J_1)=\sum_{j=0}^{m-1} \log\left(1+\frac{A_*-J_1}{J_1-j}\right)
+       =O(q(\log q)/s)=o(1).
+\]
+Taking logarithms in the formula for $D_1(J_1)$ now gives
+\[
+    \log D_1(J_1)=g(A_*)-g(N)+o(1).
+\]
+By Lemma~\ref{lem:class-law}, $H(s,\lambda)=s-s\log s+O(\log\log q)$, so
+\[
+ \begin{aligned}
+    \Phi&=\log(n!)-\log(q!)+qH(s,\lambda)+g(A_*)-g(N)\\
+        &=n\log q+g(A_*)-g(N)+O(q\log q+\log n).
+ \end{aligned}
+\]
+For the fixed profile, $\log|\Sigma|=n\log q+O(q\log s)$. Since $(\log s)/s$ decreases for $s>e$ and $s>q\log^2 q$,
+\[
+    \frac{q\log s}{s}\le\frac{\log(q\log^2 q)}{\log^2 q}
+        =O\left(\frac{1}{\log q}\right).
+\]
+Since $|\log c|=O(\log^2 q)$, the first assertion and Lemma~\ref{lem:location} give
+\[
+ \begin{aligned}[b]
+    \log \E_0 Y&=\log|\Sigma|+\log D_1(J_1)+\log c+o(1)=\Phi+O(q\log s)\\
+      &=\frac{s}{2}(1+D(n,q)-d)+O\left(\frac{s}{\log q}\right)\\
+      &=\frac{s}{2}(1+\eps)+O\left(\frac{s}{\log q}\right).
+ \end{aligned}
+ \qedhere
+\]
+\end{proof}
+
+\subsection{The effect of joint eligibility}
+
+\begin{lemma}\label{lem:ratio}
+Put $t=-\tfrac12\log(1-p_2)$. For any $\sigma,\tau\in\Sigma$,
+\begin{equation}\label{eq:ratio}
+    \log\frac{D_2(J_2)}{D_1(J_1)^2}
+       =tV-nt(1-2/q)-n^2t^2/q^2+o(1).
+\end{equation}
+Moreover $ts=\log q+(3/2+o(1))(\log q)/q$.
+\end{lemma}
+
+\begin{proof}
+For $\rho \in \{\sigma,\tau\}$ and each unordered pair $e$ of vertices, let $B_\rho(e)$ indicate that $e$ is eligible for $\rho$. Recall that $a=1-1/q$ and put
+\[
+    b=\frac{p_1}{p_0}=\frac{1-1/n}{a},\qquad
+    z=\frac{p_0}{1-p_0},\qquad g_\rho(e)=bB_\rho(e)-1.
+\]
+For $x,y \in \{0,1\}$, we have
+\[
+    1+z(bx-1)(by-1)=\frac{(1-p_1)^{x+y}}{(1-p_0)(1-p_2)^{xy}}.
+\]
+Indeed, when $x=y=1$, the right-hand side is
+\[
+    \frac{(1-p_1)^2}{1-p_0}+\frac{p_1^2}{p_0}=1+z(b-1)^2
+\]
+by~\eqref{eq:odds}. The other cases follow from $p_1=bp_0$. Taking $x=B_\sigma(e)$ and $y=B_\tau(e)$ and multiplying over all pairs gives
+\[
+    \frac{D_2(J_2)}{D_1(J_1)^2}=\prod_e \left(1+z g_\sigma(e)g_\tau(e)\right)
+\]
+by~\eqref{eq:change}.
+
+To see the cancellation, compare the two indicators with independent Bernoulli variables $B,B'$ of mean $1/b$. Put $Z=(bB-1)(bB'-1)$. Since $\E Z=0$, $\E Z^2=(b-1)^2$ and $|Z| \le 1$ for large $q$, Taylor's formula gives
+\[
+    N \E \log(1+zZ)=-\frac{Nz^2}{2}(b-1)^2+O\left(Nz^3(b-1)^2\right).
+\]
+Here $z=O((\log q)/s)=O(1/(q \log q))$, $b-1=1/q+O(1/q^2)$ and
+\[
+    2t=\log(1+zr^2)=zb^2(1+O(z)),\qquad
+    \text{since}\qquad r=\frac{b(1-p_0)}{1-p_1}.
+\]
+Thus $nt=O(q \log q)$ and
+\[
+    N \E \log(1+zZ)=-\frac{n^2t^2}{q^2}(1+O(1/q))
+                  =-\frac{n^2t^2}{q^2}+o(1).
+\]
+
+It remains to compare the counts of eligible pairs with $N/b$ and $N/b^2$. Since $N/b=n^2a/2$ and $\sum_i(s_i-s)^2 \le q$, inclusion-exclusion gives
+\[
+ \begin{aligned}
+    J_1&=\frac{N}{b}-\frac{1}{2} \sum_i(s_i-s)^2,\\
+    J_2&=\frac{1}{2} \left(n^2-2 \sum_i s_i^2+\sum_{ij} U_{ij}^2\right)
+        =\left(1-\frac{1}{n}\right)\frac{N}{b^2}+\frac{V}{2}-\sum_i(s_i-s)^2.
+ \end{aligned}
+\]
+Taking logarithms in the identity for $x,y$ and using $\E B=\E B'=1/b$ and $\E[BB']=1/b^2$, we obtain
+\[
+ \begin{aligned}
+    \log \frac{D_2(J_2)}{D_1(J_1)^2}-N \E \log(1+zZ)
+       &=2\left(J_1-\frac{N}{b}\right) \log(1-p_1)+2t\left(J_2-\frac{N}{b^2}\right)\\
+       &=tV-\frac{(n-1)t}{b^2}+O(qz)\\
+       &=tV-nt(1-2/q)+o(1),
+ \end{aligned}
+\]
+since $qz+nt/q^2=o(1)$. This proves~\eqref{eq:ratio}. Finally, since $p_0=d/(n-1)$ and $d=(2q-1)\log q+O(1)$,
+\[
+    ts=\frac{szb^2}{2}(1+O(z))
+      =\frac{(2q-1)\log q}{2q(1-1/q)^2}+O(1/q)
+      =\log q+\left(\frac{3}{2}+o(1)\right) \frac{\log q}{q}.
+    \qedhere
+\]
+\end{proof}
+
+\subsection{Small intersections and matches}
+
+\begin{lemma}\label{lem:second}
+We have $\E_0Y^2\le(1+o(1))(\E_0Y)^2$ for $Y$ defined in~\eqref{eq:sum}.
+\end{lemma}
+
+\begin{proof}
+Choose $\sigma,\tau$ independently and uniformly from $\Sigma$. For any set $\mathcal A$ of intersection tables, we calculate its contribution to $\E_0Y^2/(\E_0Y)^2$ using Lemma~\ref{lem:first} and~\eqref{eq:change}. Up to a factor $1+o(1)$, it is
+\begin{equation}\label{eq:table-ratio}
+ \E_{\sigma,\tau} \left[
+ \ind_{\{U\in \mathcal A\}}
+    \frac{D_2(J_2)}{D_1(J_1)^2}
+       \frac{\E_{p_2}[\ind_{\{M\le m+\eps n/8\}}\bar W_\sigma\bar W_\tau]}{c^2}
+ \right].
+\end{equation}
+By Lemma~\ref{lem:retain}, each contributing cell is at most $T_0=3s/(\log q)$ or at least $(1-2\delta)s$.
+
+If all cells are at most $T_0$, dropping the cutoff and the retention conditions gives
+\[
+    \frac{\E_{p_2}[\ind_{\{M \le m+\eps n/8\}}\bar{W}_\sigma \bar{W}_\tau]}{c^2}
+       \le \frac{\E_{p_2} W_\sigma W_\tau}{c^2} \le e^{\alpha(1+V/n)}
+\]
+for some $\alpha=o(1)$, $\alpha \ge 0$, by~\eqref{eq:joint-weight}. Put $t'=t+\alpha/n$ to combine the factors involving $V$ in~\eqref{eq:table-ratio}. Then
+\[
+ \begin{aligned}
+    &\E_{\sigma,\tau} \left[\ind_{\{\max U_{ij} \le T_0\}} \frac{D_2(J_2)}{D_1(J_1)^2}e^{\alpha(1+V/n)}\right]
+    \\ &\quad = e^{\alpha-nt(1-2/q)-n^2t^2/q^2+o(1)}
+         \E_{\sigma,\tau}[e^{t'V} \ind_{\{\max U_{ij} \le T_0\}}]
+    \\ &\quad \le \exp\left\{\alpha+n(t'-t)(1-2/q)
+          +\frac{n^2}{q^2}((t')^2-t^2)+o(1)\right\}=1+o(1)
+ \end{aligned}
+\]
+by~\eqref{eq:ratio} and~\eqref{sec:01-Colourability-threshold-15-quantiles-tables:eq2-Q6}. Here $nt/q^2=O((\log q)/q)$.
+
+For partial matches, Lemma~\ref{lem:ratio} gives
+\[
+   \E_{\sigma,\tau}\left[\ind_{\mathcal P} \frac{D_2(J_2)}{D_1(J_1)^2}\right]
+     \le (1+o(1)) \E_{\sigma,\tau}[e^{tV} \ind_{\mathcal P}]
+     \le e^{-s+o(s)}
+\]
+by~\eqref{sec:01-Colourability-threshold-15-quantiles-tables:eq3-Q7}. By Lemma~\ref{lem:retain}, $\bar{W}_\sigma \bar{W}_\tau \le e^{s+o(s)}$ and at most $n/q^{3/2}$ vertices of a retained $\sigma$ have an outgoing vacancy. The two exponential bounds cancel at order $s$, so we also bound the probability that $\sigma$ is retained. Write $\P_{p_2}^{\sigma,\tau}$ for the product law on jointly eligible pairs. There are at most
+\[
+    \sum_{j \le n/q^{3/2}} \binom{n}{j}
+        \le \exp\{O(n(\log q)/q^{3/2})\}=e^{o(s)}
+\]
+choices of exceptional vertices. For each nonexceptional $x$, each class with colour in $A_{\sigma(x)}$ must contain a neighbour of $x$. This gives at least $(n-n/q^{3/2})(q/2-O(1))$ disjoint blocks of at most $s+1$ jointly eligible pairs each. Since $(1-p_2)^{s+1}=e^{-2t(s+1)}=(1+o(1))/q^2$,
+\[
+    \P_{p_2}^{\sigma,\tau}(\bar W_\sigma>0)
+    \le e^{o(s)}\big(1-(1-p_2)^{s+1}\big)^{(1-o(1))nq/2}
+    \le e^{-s/2+o(s)} .
+\]
+As $|\log c|=o(s)$, the partial matches contribute at most
+\[
+    e^{-s+o(s)} \frac{e^{s+o(s)}}{c^2} \sup_{\sigma,\tau} \P_{p_2}^{\sigma,\tau}(\bar{W}_\sigma>0)
+       \le e^{-s+o(s)} e^{s+o(s)} e^{-s/2+o(s)}=e^{-s/2+o(s)}.
+\]
+
+For complete matches, fix the graph and return to~\eqref{eq:sum}. Fix a retained $\sigma$ and group the retained second maps by the matching of their classes with those of $\sigma$. If $\tau,\tau'$ belong to one group, their classes of colour $j$ both meet the same $V_i=\sigma^{-1}(i)$ in at least $(1-2\delta)s$ vertices. Thus for large $q$,
+\[
+ \begin{aligned}
+ |\tau^{-1}(j)\setminus(\tau')^{-1}(j)|
+ &\le|\tau^{-1}(j)\setminus V_i|+|V_i\setminus(\tau')^{-1}(j)|\\
+ &\le 2(2\delta s+1)\le m_0 .
+ \end{aligned}
+\]
+Compare each map with one representative. Each group has size at most $\exp\{O(s/(\log q))\}$ by~\eqref{eq:retained-near}. Write $\mathcal C_\sigma$ for all second maps giving a complete match. There are at most $q!$ groups, with $\log(q!) \le q\log q \le s/(\log q)$. By Lemma~\ref{lem:retain},
+\[
+    \sum_{\tau \in \mathcal C_\sigma} \bar{W}_\tau
+       \le q! \exp\{O(s/(\log q))\} \exp\{s/2+O(s/(\log q))\}
+       =\exp\{s/2+O(s/(\log q))\}.
+\]
+For the remaining factor, use~\eqref{eq:odds}.
+\[
+    \log r=\log\left(\frac{1-1/n}{1-1/q}\right)
+          +\log\left(\frac{1-p_0}{1-p_1}\right)
+       =\frac{1}{q}+O\left(\frac{1}{q^2}+\frac{p_0}{q}\right).
+\]
+On the support of $Y$,
+\[
+    r^{M-m} \le r^{\eps n/8} \le e^{\eps s/4}
+    \qquad\text{as}\qquad 0<\log r\le 2/q .
+\]
+Write $Y_{\rm c}^{(2)}$ for the part of $Y^2$ from complete matches, including the diagonal. Summing first over the second maps gives
+\[
+ \begin{aligned}
+    Y_{\rm c}^{(2)}
+       &=\ind_{\{M \le m+\eps n/8\}}r^{M-m} \sum_{\sigma \in \Sigma}
+            \bar{W}_\sigma \left(r^{M-m} \sum_{\tau \in \mathcal C_\sigma} \bar{W}_\tau\right)\\
+       &\le Y\exp\{s/2+\eps s/4+O(s/(\log q))\}.
+ \end{aligned}
+\]
+Hence by Lemma~\ref{lem:first},
+\[
+    \frac{\E_0 Y_{\rm c}^{(2)}}{(\E_0Y)^2}
+    \le \frac{\exp\{s/2+\eps s/4+O(s/(\log q))\}}{\E_0 Y}
+    \le \exp\{-\eps s/4+O(s/(\log q))\}=o(1),
+\]
+since $\eps \log q\to\infty$ and $\eps s\to\infty$.
+Adding the three bounds gives
+\[
+    \frac{\E_0Y^2}{(\E_0Y)^2} \le 1+o(1)+e^{-s/2+o(s)}+o(1)=1+o(1).
+    \qedhere
+\]
+\end{proof}
+
+\subsection{The threshold}
+
+\begin{lemma}\label{lem:small-gap}
+Suppose $s>q\log^2 q$ and $\eps=1/(2\sqrt{\log q})$. In $G(n,m)$, with $d=2m/n$,
+\[
+ \begin{aligned}
+   d\le D(n,q)-\eps&\quad\Longrightarrow\quad \P(\chi\le q)\to1,\\
+   d\ge D(n,q)+\eps&\quad\Longrightarrow\quad \P(\chi\le q)\to0.
+ \end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+By monotonicity it suffices to take $m=\lfloor n(D(n,q)-\eps)/2\rfloor$ for the lower bound and $m=\lceil n(D(n,q)+\eps)/2\rceil$ for the upper bound. In the first case, take $p_0=m/N$ as before.
+By Lemma~\ref{lem:second} and Cauchy--Schwarz,
+\[
+    \P(\chi(G(n,p_0))\le q)\ge \P(Y>0)
+          \ge \frac{(\E_0Y)^2}{\E_0Y^2}=1-o(1).
+\]
+Given $M=k$, the graph has law $G(n,k)$. The probability of failure is nondecreasing in $k$, so
+\[
+ \begin{aligned}
+    \P(\chi(G(n,m))>q) \P(M \ge m)
+        &\le \sum_{k \ge m} \P(\chi(G(n,k))>q) \P(M=k)\\
+        &\le \P(\chi(G(n,p_0))>q)=o(1).
+ \end{aligned}
+\]
+Here $\P(M \ge m) \to 1/2$ by the binomial central limit theorem since $Np_0=m \to \infty$ and $p_0=o(1)$. For the upper bound, apply Lemma~\ref{lem:II-one-move} since $d=D(n,q)+\eps+O(2/n)=D(n,q)+\eps+o(\eps)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:wide} for $s>q\log^2 q$]
+Fix $\rho>0$. Since $\eps=1/(2\sqrt{\log q})<\rho/2$ eventually, Lemma~\ref{lem:small-gap} gives both implications for $G(n,m)$ with displacement $\rho/2$. At $(n-1)p=D(n,q)\pm \rho$, the edge count $M_p$ in $G(n,p)$ satisfies
+\[
+    \P\left(\left|2M_p/n-(n-1)p\right|\ge \rho/2\right)
+    \le \frac{8(n-1)p(1-p)}{n\rho^2}=O\left(\frac{\log q}{\rho^2s}\right)=o(1).
+\]
+Given $M_p=k$, the graph has law $G(n,k)$. Taking $(n-1)p_\pm=D(n,q) \pm \rho$, we get
+\[
+ \begin{aligned}
+       \P(\chi(G(n,p_-))>q)
+       &\le o(1)+\max_{2k/n \le D(n,q)-\rho/2}\P(\chi(G(n,k))>q)=o(1),\\
+       \P(\chi(G(n,p_+)) \le q)
+       &\le o(1)+\max_{2k/n \ge D(n,q)+\rho/2}\P(\chi(G(n,k)) \le q)=o(1).
+ \end{aligned}
+\]
+By monotonicity, these bounds extend to all smaller and all larger $p$, respectively. Thus for every fixed $0<\gamma<1$,
+\[
+    D(n,q)-\rho \le d_{n,q}(\gamma),d^p_{n,q}(\gamma) \le D(n,q)+\rho+2/n
+\]
+eventually. Letting $\rho$ decrease to zero completes the proof in both ranges.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+Since $s \ge c q \ge \log^2 q$ eventually, Theorem~\ref{th:wide} and Corollary~\ref{cor:location} give, for $x \in \{d_{n,q}(\gamma),d^p_{n,q}(\gamma)\}$,
+\[
+    x=D(n,q)+o(1)=d_*+\frac{q^2}{n}\left(2-\log(1+2\log q)-2\log^2 q\right)+o(1).
+    \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:gap}]
+If $q\log q=o(\sqrt n)$, then $q^2=o(n)$ and
+\[
+   \frac{q^2}{n}\left|2-\log(1+2\log q)-2\log^2 q\right|
+       =O\left(\frac{(q\log q)^2}{n}\right)=o(1).
+\]
+Part~\textup{(i)} follows from Theorem~\ref{th:finite}.
+
+For part~\textup{(ii)}, suppose $n \ll m \ll n^{3/2}$ and recall that $d=2m/n$ and $\eta=d^2/n+1/\sqrt{\log d}$. By monotonicity in $q$ it suffices to consider
+\[
+  q_+=\min\{q\ge3:d_*(q)\ge d+\eta\},\qquad
+  q_-=\max\{q\ge3:d_*(q)\le d-\eta\}.
+\]
+Both exist eventually and tend to infinity. By the definitions,
+\[
+    d_*(q_+-1)<d+\eta\le d_*(q_+),\qquad
+    d_*(q_-)\le d-\eta<d_*(q_-+1).
+\]
+Since $\eta=o(1)$ and
+\[
+ d_*(q+1)-d_*(q)=2\log q+(2q+1)\log(1+1/q)=O(\log q),
+\]
+at either value we have
+\[
+   d_*(q)=d+O(\log q).
+\]
+By the formula for $d_*(q)$, it follows that
+\[
+   q\log q\sim d/2=o(\sqrt n),\qquad \log q\sim\log d.
+\]
+Thus $s>q\log^2 q$ eventually. By Corollary~\ref{cor:location},
+\[
+ \begin{aligned}
+   |D(n,q)-d_*(q)|+\frac{1}{2\sqrt{\log q}}
+    &\le \frac{2(q\log q)^2}{n}+\frac{1}{2\sqrt{\log q}}
+           +O\left(\frac{1}{\log q}\right)\\
+    &=\left(\frac{1}{2}+o(1)\right)
+        \left(\frac{d^2}{n}+\frac{1}{\sqrt{\log d}}\right)<\eta .
+ \end{aligned}
+\]
+Consequently
+\[
+   d\le D(n,q_+)-\frac{1}{2\sqrt{\log q_+}},\qquad
+   d\ge D(n,q_-)+\frac{1}{2\sqrt{\log q_-}}.
+\]
+By Lemma~\ref{lem:small-gap}, $q_-<\chi \le q_+$ whp. On this event, for every integer $q \ge 3$,
+\[
+ \begin{aligned}[b]
+    d \le d_*(q)-\eta &\quad\Longrightarrow\quad q \ge q_+ \ge \chi,\\
+    d \ge d_*(q)+\eta &\quad\Longrightarrow\quad q \le q_- < \chi.
+ \end{aligned}
+ \qedhere
+\]
+\end{proof}

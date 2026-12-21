@@ -1,0 +1,254 @@
+\section{Nearby colourings}\label{app:retained}
+
+Our aim is to retain almost all the expected weight of each colouring under $\P_{p_1}$ while ensuring that, with the labels fixed, each retained colouring has at most $\exp\{O(s/\log q)\}$ nearby retained colourings. This limits the contribution of nearly coincident colourings to the second moment.
+
+A move from $i$ to $j$ with $i \to j$ requires an outgoing vacancy or the departure of a neighbour from $j$. Comparing the two colourings in both directions counts each move once.
+
+\subsection{Prescribing edges under the weight}
+
+Keep $s>q \log^2 q$, $d=d_*+O(1)$ and fix $\sigma \in \Sigma$ with classes $V_i$. Each eligible pair belongs to just one outgoing list, so the lists are independent under both the product law $\P_{p_1}$ and the law $\P^W$ given by
+\[
+    \frac{d\P^W}{d\P_{p_1}}=\frac{W_\sigma}{\E_{p_1} W_\sigma}
+    =\prod_x \frac{F_x}{\E_{p_1} F_x}.
+\]
+To estimate the probability of a vacancy, recall that
+\[
+    sp_1=\frac{d}{q-1}=2 \log q+O((\log q)/q).
+\]
+
+\begin{lemma}\label{lem:prescribe}
+Let $A,B$ be disjoint sets of eligible pairs, with at most $4s$ pairs of $B$ directed out of any one vertex. For an absolute $C$ and $p_-=(1-C/q^2)p_1$,
+\begin{equation}\label{eq:prescribe}
+ \P^W(A\subseteq E,\ B\cap E=\varnothing)
+ \le (3p_1)^{|A|}\exp(-p_-|B|),
+\end{equation}
+where $E$ is the edge set.
+\end{lemma}
+
+\begin{proof}
+At $x$ of colour $i$, put $\ell=\ell_i=q/2+O(1)$ and $a=\sum_{i \to j}s_j=\ell(s+O(1))$. Then
+\[
+    \E_{p_1} F_x \ge \P_{p_1}(H_x) \ge 1-\sum_{i \to j}(1-p_1)^{s_j}
+    \ge 1-\ell(1-p_1)^{s-1}=1-O(1/q).
+\]
+Let $D_b$ require the first $b$ forbidden pairs at $x$ to be absent. For one extra uniform draw,
+\[
+    f_\ell(t)-f_\ell(t+1)=\ell^{-1} \P(\text{exactly one colour missing after }t\text{ letters})
+    \le (1-1/\ell)^t.
+\]
+Forcing the next absence can only decrease $\ind_{H_x}$. With $R \sim \Bin(a-b-1,p_1)$ edges among the remaining pairs and $b<4s$, we have
+\[
+    \begin{aligned}
+    \E_{p_1}[F_x \mid D_{b+1}]-\E_{p_1}[F_x \mid D_b]
+    &\le p_1 \E_{p_1}[f_\ell(R)-f_\ell(R+1)]\\
+    &\le p_1 \E_{p_1}(1-1/\ell)^R=p_1(1-p_1/\ell)^{a-b-1}=O(p_1/q^2).
+    \end{aligned}
+\]
+Let $\mathcal E_x$ prescribe $a_x$ edges and $b_x$ absences out of $x$. Summing the increments for $a_x=0$ and using $F_x \le 2$ otherwise gives
+\[
+    \frac{\E_{p_1}[F_x \mid \mathcal E_x]}{\E_{p_1} F_x}
+    \le \begin{cases}
+    1+O(b_x p_1/q^2),&a_x=0,\\
+    2/(1-O(1/q))\le 3,&a_x>0.
+    \end{cases}
+\]
+Multiplying over the independent lists gives~\eqref{eq:prescribe}. Indeed,
+\[
+    \P^W \left(\bigcap_x \mathcal E_x\right)
+    \le \prod_x \left[(3p_1)^{a_x}(1-p_1)^{b_x} e^{C b_x p_1/q^2}\right]
+    \le (3p_1)^{|A|} e^{-p_- |B|}.
+    \qedhere
+\]
+\end{proof}
+
+\subsection{Intersections with independent sets}
+
+Put $h=6\sqrt{s}$ and $\delta=(\log^{20}q)/q+10h/s$.
+
+\begin{lemma}\label{lem:near-separation}
+With probability $1-o(1)$ under $\P^W$, every independent set $S$ of size in $[s-h,s+h]$ satisfies, for each $i$,
+\begin{equation}\label{eq:near-separation}
+ |S\cap V_i|\le 3s/(\log q)\qquad\text{or}\qquad |S\cap V_i|\ge (1-2\delta)s.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $z=|S|$, $t_i=|S \cap V_i|$ and $t=\max_i t_i$. If $t_i=t \ge (1-2\delta)s$, then $\sum_{j \ne i} t_j=z-t \le 2\delta s+h<3s/(\log q)$. So suppose $3s/(\log q)<t<(1-2\delta)s$.
+
+First let $t \le 0.7s$. Put $I=\{i:t_i \ge s/(\log^2 q)\}$ and $u=\sum_{i \in I}t_i$. Since $|I| \le z(\log^2 q)/s$, there are $(qn)^{O(\log^2 q)}=e^{o(s)}$ choices of $I$ and $(t_i)_{i \in I}$. The number of ways to choose the $u$ vertices in these classes satisfies
+\[
+    \prod_{i \in I} \binom{s_i}{t_i} \le \prod_{i \in I}(es_i/t_i)^{t_i}
+    \le (C \log^2 q)^u.
+\]
+For the remaining $z-u$ vertices, we use
+\[
+    \log \binom{n}{z-u} \le (z-u) \log q+s,
+\]
+since $x \log(es/x) \le s$ for $x=z-u$ (by continuity at zero). We must forbid
+\[
+    \sum_{i<j}t_i t_j=\frac{1}{2}\left(z^2-\sum_i t_i^2\right) \ge \frac{1}{2}(z^2-tu-zs/(\log^2 q))
+\]
+pairs, at most $z<4s$ at each vertex. For the count $X_{z,t,u}$ of such independent sets,
+\[
+ \begin{aligned}
+ \log \E^W X_{z,t,u}
+ &\le (z-u)\log q+s+O(u \log \log q)
+    -\frac{p_-}{2}\big(z^2-tu-zs/(\log^2 q)\big)+o(s)\\
+ &\le s-u\big((1-t/s)\log q-O(\log \log q)\big)+o(s)
+ \le -2s+o(s)
+ \end{aligned}
+\]
+by~\eqref{eq:prescribe}. Here $h \log q=o(s)$ and, by concavity for large $q$,
+\[
+    u(1-t/s) \ge t(1-t/s) \ge \frac{3s}{\log q} \left(1-\frac{3}{\log q}\right).
+\]
+Summing the expectation bound over the possible triples gives
+\[
+    \sum_{z,t,u} \E^W X_{z,t,u} \le (n+1)^3 e^{-2s+o(s)}=o(1).
+\]
+
+Now let $t_i=t>0.7s$. The $r=z-t$ vertices outside $V_i$ have at most $s_i-t \le r+2h$ neighbours in $V_i$. Let $Y_{r,i}$ count all $r$-sets outside $V_i$ with at most $r+2h$ such neighbours. Prescribing an edge to each neighbour and forbidding the rest of $V_i$ gives
+\[
+    \E^W Y_{r,i} \le \binom{n}{r} \sum_{k \le r+2h} \binom{s_i}{k} r^k(3p_1)^k e^{-p_-r(s_i-k)}
+\]
+by~\eqref{eq:prescribe}. Since $2\delta s-h<r \le 0.3s+h$, we have $r \ge 19h$ and $k \le 2r$. For $k>0$,
+\[
+    \binom{s_i}{k}(3rp_1)^k \le (Cr(\log q)/k)^k
+    \le \exp\{2r \log \log q+O(r)\}.
+\]
+Use $r \ge 2s(\log^{20}q)/q$ and $p_-k=O(1)$ in the first range, $s_i-k \ge 0.7s-3h-1$ in the second. Then
+\[
+    \log(en/r)-p_-(s_i-k) \le
+    \begin{cases}
+    \log(eq^2/(2 \log^{20}q))-2 \log q+O(1),&r \le s/(\log q),\\
+    \log(eq \log q)-(1.4+o(1))\log q,&r>s/(\log q).
+    \end{cases}
+\]
+These bounds are $-20 \log \log q+O(1)$ and $-(0.4+o(1))\log q$, respectively. Thus
+\[
+    \sum_{i=1}^q \sum_{2\delta s-h<r \le 0.3s+h} \E^W Y_{r,i}
+    \le q \sum_{r \ge 19h} (2r+1)e^{-18r \log \log q+O(r)}
+    \le q \sum_{r \ge 19h} e^{-17r \log \log q}=o(1).
+    \qedhere
+\]
+\end{proof}
+
+\subsection{Changes of colour}
+
+Put $m_0=5\lceil\delta s\rceil$. The labels are fixed when comparing two maps.
+
+\begin{lemma}\label{lem:retain}
+There is a rule selecting a subset of the proper maps of the prescribed profile, called \textbf{retained maps}, such that, with $\bar W_\sigma=W_\sigma$ for retained maps and zero otherwise,
+\[
+ \E_{p_1}\bar W_\sigma=(1-o(1))\E_{p_1}W_\sigma .
+\]
+On every graph, each retained $\sigma$ has the following properties. All the independent sets in Lemma~\ref{lem:near-separation} satisfy~\eqref{eq:near-separation}. Moreover,
+\[
+ \bar W_\sigma\le\exp\{s/2+O(s/(\log q))\},\qquad
+ \#\{x:H_x(\sigma)\text{ fails}\}\le n/q^{3/2}.
+\]
+For every such $\sigma$,
+\begin{equation}\label{eq:retained-near}
+ \#\{\tau:\bar W_\tau>0,\ |V_j\setminus\tau^{-1}(j)|\le m_0\text{ for all }j\}
+ \le \exp\{O(s/(\log q))\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First impose~\eqref{eq:near-separation}. For $i=\sigma(x)$, put $\ell=\ell_i$, $a=\sum_{j\in A_i}s_j$ and $f_x=f_\ell(T_x)$. The union bound gives
+\[
+ f_\ell(t)\le \sum_{j=1}^{\ell}(1-1/\ell)^t=\ell(1-1/\ell)^t.
+\]
+Thus for $k=1,2$,
+\[
+    \E_{p_1} f_x^k \le \ell^k \E_{p_1}(1-1/\ell)^{kT_x}
+    =\ell^k(1-p_1[1-(1-1/\ell)^k])^a
+    \le \ell^k q^{-2k}(1+O((\log q)/q)),
+\]
+since
+\[
+    a p_1[1-(1-1/\ell)^k]=ksp_1+O(p_1+sp_1/\ell)
+       =2k \log q+O((\log q)/q).
+\]
+Since $F_x\le 1+f_x\le2$ and $\E_{p_1}F_x\ge1-O(1/q)$ by the proof of Lemma~\ref{lem:prescribe},
+\[
+    \E^W f_x \le \frac{\E_{p_1}(f_x+f_x^2)}{\E_{p_1} F_x}
+       \le \frac{1}{2q}+O\left(\frac{\log q}{q^2}\right),
+    \qquad \E^W f_x^2 \le \frac{2\E_{p_1} f_x^2}{\E_{p_1} F_x}=O(q^{-2}).
+\]
+Require $\sum_x (f_x-\E^W f_x) \le \sqrt{s}$. By independence and Chebyshev's inequality,
+\[
+    \P^W \left(\sum_x(f_x-\E^W f_x)>\sqrt{s}\right)
+    \le \frac{\sum_x \E^W f_x^2}{s}=O(1/q).
+\]
+Under this restriction,
+\[
+    \log W_\sigma=\sum_x \log F_x \le \sum_x f_x
+    \le \sum_x \E^W f_x+\sqrt{s}
+    \le s/2+O(s(\log q)/q+\sqrt{s})=s/2+O(s/(\log q)).
+\]
+On $H_x^c$, $F_x=f_x$. A missing $j \in A_i$ forces all $s_j$ pairs to $V_j$ absent. Averaging over the remaining $a-s_j$ pairs gives
+\[
+ \begin{aligned}
+ \P^W(H_x^c)
+ &=\frac{\E_{p_1}[f_x\ind_{H_x^c}]}{\E_{p_1}F_x}
+ \le \frac{\ell \sum_{j\in A_i}(1-p_1)^{s_j}(1-p_1/\ell)^{a-s_j}}{\E_{p_1}F_x}\\
+ &\le \frac{\ell^2(1-p_1)^{s-1}(1-p_1/\ell)^{(\ell-1)(s-1)}}{\E_{p_1}F_x}
+ =O(q^{-2}).
+ \end{aligned}
+\]
+Impose the vacancy bound with $b=n/q^{3/2}$. By Markov's inequality,
+\[
+    \P^W \left(\sum_x \ind_{H_x^c}>b\right) \le \frac{1}{b} \sum_x \P^W(H_x^c)
+    =O(n/(bq^2))=O(q^{-1/2}).
+\]
+Finally reject $\sigma$ if there is a proper $\tau \in \Sigma$ with $\#\{x:H_x(\tau)\text{ fails}\}\le b$ for which
+\[
+    |V_i\setminus\tau^{-1}(i)|\le m_0\quad\text{for all }i,\qquad\text{and}\qquad
+    k=|\{x:\sigma(x)\ne\tau(x)\}| \ge K=\lceil s/(\log^2 q)\rceil.
+\]
+Fix such a $\tau$, retained or not, with its $k$ movers. The pairs $B$ joining movers to unchanged members of their new classes are forbidden. They are distinct, at most $s+1$ per vertex. Since the class sizes are prescribed,
+\[
+    |\tau^{-1}(i) \setminus V_i|=|V_i \setminus \tau^{-1}(i)| \le m_0.
+\]
+Counting the forbidden pairs at each mover gives
+\[
+    |B|=\sum_{x:\sigma(x) \ne \tau(x)} |V_{\tau(x)} \cap \tau^{-1}(\tau(x))| \ge k(s-1-m_0).
+\]
+For a mover $x$ from $i$ to $j$, test $H_x(\sigma)$ if $i \to j$ and $H_x(\tau)$ if $j \to i$. By properness of the other map, a successful test requires a neighbour in
+\[
+    V_j \setminus \tau^{-1}(j)\quad (i \to j),\qquad
+    \tau^{-1}(i) \setminus V_i\quad (j \to i).
+\]
+The colouring $\sigma$ has already passed the vacancy test, and we required $\tau$ to satisfy the same bound. Thus at most $b$ vertices in each colouring have an outgoing vacancy, so at most $2b$ of the $k$ tests fail. Each edge witnesses at most two moves. Since $b=o(K)$, we need at least $(k-2b)/2 \ge \lceil k/3\rceil$ distinct edges among at most $km_0$ pairs of movers, all outside $B$. Hence
+\[
+ \begin{aligned}
+ \P^W(\text{rejected at this step})
+ &\le \sum_{k=K}^n \binom nk q^k
+   e^{-p_-k(s-1-m_0)}
+   \binom{km_0}{\lceil k/3\rceil}(3p_1)^{\lceil k/3\rceil}\\
+ &\le \sum_{k=K}^n
+   \left[\frac{enq}{k} q^{-2}e^{o(1)}(9e m_0p_1)^{1/3}\right]^k
+ \le \sum_{k=K}^n \left[C(\log^2 q)(m_0p_1)^{1/3}\right]^k=o(1)
+ \end{aligned}
+\]
+by~\eqref{eq:prescribe}. Indeed, since $s>q \log^2 q$,
+\[
+    m_0p_1=O(\delta \log q)=O(q^{-1/2}),
+\]
+and hence
+\[
+    p_-(s-1-m_0)=sp_1+O(m_0p_1+sp_1/q^2)=2\log q+o(1).
+\]
+
+Combining the rejection bounds gives
+\[
+    \E_{p_1} \bar{W}_\sigma=\E_{p_1} W_\sigma \cdot \P^W(\sigma\text{ retained})=(1-o(1))\E_{p_1} W_\sigma.
+\]
+The last test forces $k<K$ for every $\tau$ counted in~\eqref{eq:retained-near}. There are at most
+\[
+    \sum_{k<K}\binom nk q^k
+       \le K(enq/K)^K=\exp\{O(s/(\log q))\}=\exp(o(s)).
+    \qedhere
+\]
+\end{proof}

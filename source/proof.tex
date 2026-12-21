@@ -1,0 +1,71 @@
+\section{The class sizes and the location}\label{sec:location}\label{app:size-law}
+
+\subsection{The first moment}\label{sec:01-Colourability-threshold-15-centre}
+
+To locate $D(n,q)$, we track the expected number of proper partitions into $q$ nonempty classes as we add edges to $G(n,m)$. The probability that a partition is proper depends only on its class sizes.
+
+A \textbf{profile} is an ordered list $a=(a_1,\ldots,a_q)$ of positive class sizes with sum $n$. A pair is \textbf{eligible} for a map if its endpoints have different colours. All $m$ edges must be eligible. Counting proper maps of each profile in expectation and dividing by the $q!$ labellings of each partition gives
+\begin{equation}\label{eq:exactfirst}
+ \E Y_q=\frac{1}{q!}
+  \sum_{\substack{a_i \ge 1\\\sum_i a_i=n}}
+       \frac{n!}{\prod_i a_i!}\frac{(A(a))_m}{(N)_m},
+ \qquad\text{where}\qquad
+ A(a)=\sum_{i<j}a_i a_j=\frac{n^2-\sum_i a_i^2}{2}.
+\end{equation}
+Here $(x)_m$ is the falling factorial and the summand is zero for $A(a)<m$.
+
+Put $A_*=n(n-s)/2$, $g(x)=\log((x)_m)$ and $\lambda=g'(A_*)$. We use the tangent to $g$ at $A_*$ to factor the summand in~\eqref{eq:exactfirst}. The identity $\sum_i(a_i-s)=0$ gives
+\[
+ A(a)-A_*=-D_a/2,\qquad\text{where}\qquad D_a=\sum_i(a_i-s)^2,
+\]
+so for any $z$, we can write
+\[
+ e^{\lambda(A(a)-A_*)}=\prod_i e^{z(a_i-s)-\lambda(a_i-s)^2/2}.
+\]
+Choose $z$ to give mean class size $s$. For $s\ge \log^2 q$ and $m/N=O((\log q)/s)$, put
+\[
+    \begin{aligned}
+    H(s,\lambda)&=\min_{z \in \mathbb{R}} \log \sum_{k \ge 1} \frac{\exp(z(k-s)-\lambda(k-s)^2/2)}{k!},
+    \\
+    \Phi&=\log(n!)-\log(q!)+g(A_*)-g(N)+q H(s,\lambda).
+    \end{aligned}
+\]
+Let $\mathbf{B}=(B_1,\ldots,B_q)$ have independent entries with mass proportional to the summand at the minimum. Put $D_{\mathbf{B}}=\sum_i(B_i-s)^2$.
+
+\begin{lemma}\label{lem:profile}
+The minimum defining $H(s,\lambda)$ is attained at a unique point, $\E B_i=s$ and
+\begin{equation}
+    \E Y_q=e^\Phi \E \left[\ind_{\{\sum B_i=n\}}
+    \exp\{g(A_*-D_{\mathbf{B}}/2)-g(A_*)+\lambda D_{\mathbf{B}}/2\} \right],
+    \label{sec:01-Colourability-threshold-15-centre:eq2-4}
+\end{equation}
+with weight zero when $A_*-D_{\mathbf{B}}/2<m$. The exponential factor is at most one on the remaining profiles.
+\end{lemma}
+
+\begin{proof}
+Write $h(z)$ for the log sum and $K$ for a variable with mass proportional to its summand. The factorial tail permits differentiation on bounded intervals, giving
+\[
+ h'(z)=\E K-s,\qquad h''(z)=\E K^2-(\E K)^2>0.
+\]
+Terms with $k>s$ and $k<s$ force $h(z)\to\infty$ as $z\to+\infty$ and $z\to-\infty$, respectively. Thus the unique minimum occurs at $\E B_i=s$. For each profile,
+\[
+ \prod_i \P(B_i=a_i)
+ =\frac{e^{-qH(s,\lambda)+z\sum_i(a_i-s)-\lambda\sum_i(a_i-s)^2/2}}{\prod_i a_i!}
+ =\frac{e^{-qH(s,\lambda)-\lambda(A_*-A(a))}}{\prod_i a_i!}.
+\]
+Substitute in~\eqref{eq:exactfirst}. Then
+\[
+ e^{-\Phi}\E Y_q=
+ \sum_{a:\,A(a)\ge m}
+ \left(\prod_i \P(B_i=a_i)\right)
+ e^{g(A(a))-g(A_*)+\lambda(A_*-A(a))},
+\]
+which is the expectation in~\eqref{sec:01-Colourability-threshold-15-centre:eq2-4}. For $A_*-D_{\mathbf{B}}/2\ge m$, concavity gives
+\[
+ g(A_*-D_{\mathbf{B}}/2)-g(A_*)\le -g'(A_*)D_{\mathbf{B}}/2=-\lambda D_{\mathbf{B}}/2. \qedhere
+\]
+\end{proof}
+
+For similar calculations with profiles in the dense problem, see Heckel and Riordan~\cite[Lemma 32]{HR} and Heckel and Panagiotou~\cite[Lemma 7.1]{HP}.
+
+\input{proofs/size-law}

@@ -1,0 +1,249 @@
+\subsection{Class sizes on the translated lattice}\label{sec:01-Colourability-threshold-15-uniform}
+
+Expand $g$ at $M=(N+A_*)/2$ to cancel the quadratic terms in $g(A_*)-g(N)$. Put
+\begin{equation}
+    B_0=n-(s+1)/2,\qquad M=nB_0/2,\qquad
+    \mathcal{D}(T)=B_0(1-e^{-T/s})-1.
+    \label{sec:01-Colourability-threshold-15-uniform:eq1-8}
+\end{equation}
+With $h=N-A_*=n(s-1)/2$, write
+\[
+    t=-s \log(1-m/M),\qquad J_s(t)=H(s,t/s)+s \log s-s .
+\]
+Then $d=2m/n=B_0(1-e^{-t/s})=\mathcal D(t)+1$. For $|t-2\log q|\le1$, we have $m/N=O((\log q)/s)$ and $h/N=O(1/q)$. Comparing the sum for $g'(M)$ with the corresponding integral gives
+\[
+ g'(M)=\sum_{j=0}^{m-1}\frac{1}{M-j}
+       =\log\frac{M}{M-m}+O(m/N^2)=t/s+O(m/N^2).
+\]
+Differentiating the sum for $g'(x)$ gives, for $A_*\le x\le N$,
+\[
+ -g''(x)=\sum_{j=0}^{m-1}(x-j)^{-2}=O(m/N^2),\quad
+ g'''(x)=2\sum_{j=0}^{m-1}(x-j)^{-3}=O(m/N^3).
+\]
+Applying the mean value theorem to $g'$ between $A_*$ and $M$, we obtain
+\[
+ \lambda s-t=s(g'(A_*)-g'(M))+O(sm/N^2)=O(shm/N^2)=O((\log q)/q).
+\]
+
+\begin{lemma}\label{lem:class-law}
+For $s \ge \log^2 q$ and $|t-2 \log q|\le 2$, the contribution of one class satisfies
+\begin{equation}
+    J_s(t)=-\tfrac{1}{2} \log(1+t)+o(1),\qquad
+    J'_s(t)=-\Var (B)/(2s)=O(1/(\log q)).
+    \label{sec:01-Colourability-threshold-15-uniform:eq4-10}
+\end{equation}
+Here $B$ is the positive integer variable at the minimum for $H(s,t/s)$. It has mean $s$, variance $\sim s/(1+t)$, a Gaussian upper bound on its mass on that scale, and a uniform component of constant mass on the consecutive integers $|k-s|\le \sqrt{s/(1+t)}$.
+\end{lemma}
+
+\begin{proof}
+Put $b^2=s/(1+t)$, $z=\log s+u/b$ with $|u|\le 1$ and $y=(k-s)/b$. For bounded $y$, Stirling's formula gives
+\[
+ w_k(u)=\frac{\Gamma(s+1)}{k!}
+    e^{z(k-s)-t(k-s)^2/(2s)}
+    =\exp\{uy-y^2/2+o(1)\}.
+\]
+For all $k$, convexity of $\log\Gamma$ and $(\log\Gamma)'(s+1)=\log s+O(1/s)$ give
+\[
+ \log w_k(u)\le\big(z-(\log\Gamma)'(s+1)\big)by-\frac{tb^2y^2}{2s}
+ =\big(u+O(b/s)\big)y-\frac{t}{2(1+t)}y^2\le C-cy^2.
+\]
+The mesh $1/b$ tends to zero even at $s=\log^2 q$. Uniformly in $u$, for $f(y)=1,y,y^2,|y|^3$,
+\[
+ \frac{1}{b}\sum_{k\ge1} f(y)w_k(u)
+ =\int_{\mathbb R} f(y)e^{uy-y^2/2}\,dy+o(1)
+ =\sqrt{2\pi}\,e^{u^2/2}\E f(Z+u)+o(1),\quad \text{where}\quad Z\sim\mathcal N(0,1).
+\]
+The weighted mean of $y$ is $u+o(1)$ and changes sign between $u=-1$ and $u=1$. At the minimum, $u=o(1)$, so
+\[
+ \frac{\Var B}{b^2}=1+o(1),\qquad
+ \frac{\E|B-s|^3}{b^3}=O(1).
+\]
+The Gaussian bound on $w_k(u)$ also gives
+\[
+ \P(B=k)=\frac{w_k(u)}{\sum_l w_l(u)}\le \frac{C}{b}e^{-cy^2}.
+\]
+For $|y|\le1$, this mass is at least $c/b$. By Stirling's formula,
+\[
+ e^{J_s(t)}=(1+o(1))\frac{b\sqrt{2\pi}\,s^s e^{-s}}{\Gamma(s+1)}
+ \sim (1+t)^{-1/2}.
+\]
+By stationarity in $z$, we may hold the minimiser fixed when differentiating with respect to $t$. This gives
+\[
+ J'_s(t)=-\frac{\E(B-s)^2}{2s}=-\frac{\Var B}{2s}.
+ \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:lattice}
+For $s \ge \log^2 q$, $|t-2 \log q|\le 1$ and $\lambda=g'(A_*)$, we have
+\begin{equation}
+    \log \E Y_q=\Phi-\tfrac{1}{2} \log \big(2 \pi q/(\lambda+1/s) \big)+o(1).
+    \label{sec:01-Colourability-threshold-15-uniform:eq5-11}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:class-law} with $\lambda s$ in place of $t$, so $B$ has the law of $B_1$ in~\eqref{sec:01-Colourability-threshold-15-centre:eq2-4}. Put $b^2=(\lambda+1/s)^{-1}$, $S_j=\sum_{i=1}^j B_i$ and $\varphi(x)=\E e^{ix(B-s)}$. On $|x|\le c/b$, the variance and third moment estimates give
+\[
+ \varphi(x)=1-\tfrac12 x^2\Var B+O(b^3|x|^3),
+ \qquad\text{so}\qquad |\varphi(x)|\le e^{-c'b^2x^2}.
+\]
+For $c/b\le |x|\le\pi$, the uniform component on $a\sim2b$ consecutive integers gives $|\varphi(x)|\le1-\rho$ for some $\rho>0$, since
+\[
+ \left|\frac{1}{a}\sum_{k=1}^{a}e^{ikx}\right|
+ =\left|\frac{\sin(ax/2)}{a\sin(x/2)}\right|\le1-c_1 .
+\]
+As $b$ may grow faster than any power of $q$, we keep two factors for Parseval's identity. For $j=q-1,q$,
+\[
+ \int_{c/b\le |x|\le\pi}|\varphi(x)|^j\,dx
+ \le 2\pi(1-\rho)^{j-2}\sum_k\P(B=k)^2
+ =O\big((1-\rho)^{j-2}/b\big).
+\]
+On the small arc, $\varphi(u/(b\sqrt q))^q\to e^{-u^2/2}$ for fixed $u$. Fourier inversion and dominated convergence give
+\[
+ \P(S_q=n)=\frac{1}{2\pi} \int_{-\pi}^\pi\varphi(x)^q\,dx
+ \sim\frac{1}{b\sqrt{2\pi q}}.
+\]
+Taking absolute values in the inversion formula for $S_{q-1}$ gives the uniform bound
+\[
+ \sup_k\P(S_{q-1}=k)=O\left(\frac{1}{b\sqrt q}\right).
+\]
+Independence and the two local estimates now give
+\[
+ \P(B_1=k\mid S_q=n)
+ =\P(B_1=k)\frac{\P(S_{q-1}=n-k)}{\P(S_q=n)}=O(\P(B_1=k)).
+\]
+Summing over the tail and taking a union bound over the $q$ classes gives, for sufficiently large $C$,
+\[
+ \P(\max_i|B_i-s|>C\sqrt s\mid S_q=n)
+ \le C_1 q\,\P(|B_1-s|>C\sqrt s)=O(qe^{-cC^2\log q})=o(1).
+\]
+Outside this event, $D_{\mathbf{B}} \le C^2qs=O(n)$ and
+\[
+ 0\le g(A_*)-\lambda D_{\mathbf{B}}/2-g(A_*-D_{\mathbf{B}}/2)
+  =O(mD_{\mathbf{B}}^2/N^2)=O((\log q)/s)=o(1).
+\]
+The exponential is always at most one in~\eqref{sec:01-Colourability-threshold-15-centre:eq2-4}. Hence
+\[
+ (1-o(1))\P(S_q=n)\le e^{-\Phi}\E Y_q\le\P(S_q=n)
+ \sim\frac{1}{\sqrt{2\pi q/(\lambda+1/s)}},
+\]
+which proves~\eqref{sec:01-Colourability-threshold-15-uniform:eq5-11}.
+\end{proof}
+
+\begin{lemma}\label{lem:location}
+For $s\ge\log^2 q$ and $|t-2 \log q|\le 1$, put
+\begin{equation}
+    F_s(t)=t-2 \log q-\frac{2+2J_s(t)}{s-1}.
+    \label{sec:01-Colourability-threshold-15-uniform:eq7-12}
+\end{equation}
+The function $F_s$ has a unique root $T_*$ in this interval, and
+\[
+ T_*=2\log q+O((\log\log q)/s),\qquad D(n,q)=\mathcal D(T_*)+O\left(\frac{1}{\log q}\right).
+\]
+For every bounded displacement of $d$ from $\mathcal{D}(T_*)$,
+\begin{equation}
+    \frac{2}{s}\log \E Y_q-1=\frac{2\Phi}{s}-1+O\left(\frac{\log n}{s}\right)=\mathcal{D}(T_*)-d+O\left(\frac{1}{\log q}\right).
+    \label{sec:01-Colourability-threshold-15-uniform:eq8-13}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expanding at the midpoint cancels the quadratic terms and gives
+\[
+ \begin{aligned}
+ g(A_*)-g(N)&=g(M-h/2)-g(M+h/2)=-hg'(M)+O(h^3m/N^3)\\
+ &=-ht/s+O(hm/N^2+h^3m/N^3)
+ =-\frac{q(s-1)t}{2}+O\left(\frac{s\log q}{q}\right).
+ \end{aligned}
+\]
+For the class contribution, we use the derivative bound in~\eqref{sec:01-Colourability-threshold-15-uniform:eq4-10}. It gives
+\[
+ q|J_s(\lambda s)-J_s(t)|=O\left(\frac{q|\lambda s-t|}{\log q}\right)=O(1).
+\]
+Combining the two estimates with Stirling's formula gives
+\[
+ \begin{aligned}
+ \Phi
+ &=n\log n-n-q\log q+q-\frac{q(s-1)t}{2}
+     +q(J_s(t)-s\log s+s)\\
+ &\qquad +O\left(\log n+\frac{s\log q}{q}\right)\\
+ &=q(s-1)(\log q-t/2)+q(1+J_s(t))+O\left(\log n+\frac{s\log q}{q}\right)\\
+ &=-\frac{q(s-1)}{2}F_s(t)+O\left(\log n+\frac{s\log q}{q}\right).
+ \end{aligned}
+\]
+The value and slope of $F_s$ follow from~\eqref{sec:01-Colourability-threshold-15-uniform:eq4-10}.
+\[
+ F_s(2\log q)=O\left(\frac{\log\log q}{s}\right),\qquad
+ 1\le F'_s(t)=1-\frac{2J'_s(t)}{s-1}=1+O\left(\frac{1}{s\log q}\right).
+\]
+Thus the endpoint signs differ and the unique zero satisfies $|T_*-2\log q|\le |F_s(2\log q)|$.
+
+Recall that $d=\mathcal D(t)+1$. On the given interval,
+\[
+    \frac{\mathcal D'(t)}{q}=\frac{B_0}{sq}e^{-t/s}
+       =1+O\left(\frac{1}{q}+\frac{\log q}{s}\right).
+\]
+For $d=\mathcal D(T_*)+O(1)$, the mean value theorem gives $|t-T_*|\le 2|d-1-\mathcal D(T_*)|/q=O(1/q)$. Applying it to $F_s$ and $\mathcal D$ gives
+\[
+ \begin{aligned}
+    \frac{2\Phi}{s}
+      &=-q(1-1/s)F_s(t)+O\left(\frac{\log n}{s}+\frac{\log q}{q}\right)\\
+      &=q(T_*-t)+O\left(\frac{\log n}{s}+\frac{\log q}{q}\right)\\
+      &=\mathcal D(T_*)+1-d+O\left(\frac{\log n}{s}+\frac{\log q}{q}\right).
+ \end{aligned}
+\]
+The level $2\log \E Y_q/s=1$ accounts for the subtraction of one in~\eqref{sec:01-Colourability-threshold-15-uniform:eq1-8}. Since $(\log s)/s$ decreases for $s>e$,
+\[
+ \frac{\log n}{s}=\frac{\log q+\log s}{s}
+ \le\frac{\log q+2\log\log q}{\log^2 q}=O\left(\frac{1}{\log q}\right).
+\]
+Together with $\log \E Y_q=\Phi+O(\log n)$ from Lemma~\ref{lem:lattice}, this proves~\eqref{sec:01-Colourability-threshold-15-uniform:eq8-13}.
+
+Let $d_\pm$ be the grid points nearest $\mathcal D(T_*)\pm C/(\log q)$. The mesh is $2/n=o(1/(\log q))$. At $d=d_\pm$ we have
+\[
+ \frac{2}{s}\log \E Y_q-1=\frac{\mp C+O(1)}{\log q}.
+\]
+For sufficiently large fixed $C$ the sign is positive at $d_-$ and negative at $d_+$. Monotonicity gives $d_-<D(n,q)\le d_+$.
+\end{proof}
+
+\begin{corollary}\label{cor:location}
+If $n\ge c q^2$ for some fixed $c>0$, then
+\[
+    D(n,q)=d_*+\frac{q^2}{n}\left(2-\log(1+2\log q)-2\log^2 q\right)+o(1).
+\]
+If $s>q \log^2 q$, then
+\[
+    D(n,q)=d_*-\frac{2(q\log q)^2}{n}+O\left(\frac{1}{\log q}\right).
+\]
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:class-law} and the equation for $T_*$ in Lemma~\ref{lem:location},
+\[
+    T_*-2\log q=\frac{2+2J_s(T_*)}{s-1}
+    =\frac{2-\log(1+2\log q)+o(1)}{s}.
+\]
+Here $T_*=2\log q+o(1)$. The $o(1)$ in the numerator contributes $o(1/s)=o(1/q)$ to $T_*$ since $q/s\le 1/c$. We expand the exponential in~\eqref{sec:01-Colourability-threshold-15-uniform:eq1-8}.
+\[
+ \begin{aligned}
+    \mathcal D(T_*)
+       &=\left(n-\frac{s+1}{2}\right)
+       \left(\frac{T_*}{s}-\frac{T_*^2}{2s^2}
+            +O\left(\frac{\log^3 q}{s^3}\right)\right)-1\\
+       &=d_*+q(T_*-2\log q)-\frac{2q\log^2 q}{s}
+             +O\left(\frac{\log^2 q}{s}+\frac{q\log^3 q}{s^2}\right).
+ \end{aligned}
+\]
+The error is $O_c((\log^3 q)/q)=o(1)$. The first assertion follows since
+\[
+ q(T_*-2\log q)-\frac{2q\log^2 q}{s}
+ =\frac{q^2}{n}\big(2-\log(1+2\log q)-2\log^2 q\big)+o(1).
+\]
+If $s>q\log^2 q$, then
+\[
+    q|T_*-2\log q|=O\left(\frac{\log \log q}{\log^2 q}\right)
+       =o\left(\frac{1}{\log q}\right).
+\]
+The second assertion follows from the error bound in Lemma~\ref{lem:location}.
+\end{proof}

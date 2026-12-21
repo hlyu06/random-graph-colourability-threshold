@@ -1,0 +1,363 @@
+\section{Weights for large colour classes}\label{sec:weight}
+
+\subsection{A single restriction at each vertex}
+
+Suppose $s>q \log^2 q$ and $d=2m/n=d_*+O(1)$. Let $\Sigma$ consist of all maps of one fixed profile $(s_i)$ with $s_i \in \{\lfloor s \rfloor,\lceil s \rceil\}$ and $\sum_i s_i=n$. By Stirling's formula,
+\[
+    \log |\Sigma|=\log \frac{n!}{\prod_i s_i!}=n \log q+O(q \log s)=n \log q+o(s),
+\]
+since $(\log s)/s$ decreases and hence
+\[
+    \frac{q \log s}{s} \le \frac{\log(q \log^2 q)}{\log^2 q}=o(1).
+\]
+Conditioning one family of blocks on the other in Lemma~\ref{lem:II-joint-rigidity} gives the log error bound
+\[
+    nq \cdot O((\log q)/q^4)=O(s(\log q)/q^2),
+\]
+which need not tend to zero at $s=q^2$. We weight each list by its length and missing colours. For odd $q$, direct each colour towards the next $(q-1)/2$ colours cyclically. For even $q$, delete one colour from this construction on $q+1$ colours. Write $A_i$ for the outneighbours of $i$, with $\ell_i=|A_i|=q/2+O(1)$, and $i \to j$ for $j \in A_i$.
+
+For a proper map $\sigma$, orient edges by their colours. At $x$ of colour $i$, let $T_x$ count outgoing edges and $H_x=H_x(\sigma)$ denote the event that their other endpoints cover $A_i$. A missing colour in $A_i$ is an \textbf{outgoing vacancy}. Let $f_\ell(t)$ be the probability that $t$ independent uniform draws miss some letter of an $\ell$-letter alphabet. Put
+\begin{equation}\label{eq:weight}
+    F_x=\ind_{H_x}+f_{\ell_i}(T_x),\qquad W_\sigma=\prod_x F_x .
+\end{equation}
+For independent uniform letters $C_1,\ldots,C_t$ in $A_i$, symmetry gives
+\[
+    \E[F_x \mid C_h=k]=\E F_x=1-f_{\ell_i}(t)+f_{\ell_i}(t)=1 \qquad (h \in [t],\ k \in A_i).
+\]
+This removes the effect of the length and the linear effect of a change in letter frequencies. Compare Achlioptas and Peres~\cite[(12)--(15)]{AP}.
+
+A pair is eligible for several maps if its endpoints differ in colour in each map. Put
+\begin{equation}\label{eq:odds}
+    a=1-1/q,\qquad p_0=m/N,\qquad p_1=\frac{2m}{n^2a},\qquad
+    \frac{p_j}{1-p_j}=\frac{p_0}{1-p_0}r^j\quad (j=1,2).
+\end{equation}
+Here $j=1$ determines $r$, and $r^j$ per edge compensates for the reduction in eligible pairs. Write $\P_p,\E_p$ for probability and expectation under independent edges of probability $p$ on eligible pairs alone. Define $p_1^+$ by its odds
+\[
+    \frac{p_1^+}{1-p_1^+}=e^{1/\sqrt{m}} \frac{p_1}{1-p_1}.
+\]
+Then for $p=p_1,p_1^+,p_2$, we have
+\[
+    \frac{p}{p_1}=1+O(1/q),\qquad\text{so}\qquad
+    sp=\frac{p}{p_1} \frac{d}{q-1}=2 \log q+O((\log q)/q).
+\]
+
+\begin{lemma}\label{lem:mean}
+For $\sigma \in \Sigma$, put $c=\E_{p_1} W_\sigma$. This quantity is independent of $\sigma$ and
+\[
+    |\log c|=O(\log^2 q),\qquad \E_{p_1^+} W_\sigma=(1+o(1))c .
+\]
+For two maps $\sigma,\tau \in \Sigma$ with intersection table $U$ satisfying $\max U_{ij} \le 3s/(\log q)$, put $V=\sum_{ij}(U_{ij}-s/q)^2$. Uniformly over such pairs,
+\begin{equation}\label{eq:joint-weight}
+    \E_{p_2} W_\sigma W_\tau \le c^2 \exp\{o(1)(1+V/n)\}.
+\end{equation}
+\end{lemma}
+
+\subsection{Testing sets of colours}
+
+For one map, take $p=p_1,p_1^+$. Its lists use disjoint sets of edges. For two maps, take $p=p_2$. An edge may point in opposite directions. To separate its endpoints, use inclusion-exclusion in~\eqref{eq:weight}. For $P \subseteq A_i$, put
+\[
+    b_P(k)=\ind_{\{k \in P\}},\qquad
+    b'_P(k)=\frac{|P|}{\ell_i}\ind_{\{k \in A_i\}} .
+\]
+The two tests concern the absence of $P$ in the actual list and a uniform list of equal length. With $N_x$ the neighbourhood of $x$,
+\begin{equation}\label{eq:tests}
+ F_x=1+\sum_{\varnothing\ne P \subseteq A_i}(-1)^{|P|}
+   \left\{\prod_{y \in N_x}(1-b_P(\sigma(y)))-
+          \prod_{y \in N_x}(1-b'_P(\sigma(y)))\right\}.
+\end{equation}
+For colour $i$, the constant term gives an atom of mass one, size zero and test zero. Each nonempty $P \subseteq A_i$ gives two distinct atoms of size $|P|$ with tests $b_P,b'_P$ and masses $(-1)^{|P|},(-1)^{|P|+1}$, respectively. For $i=\sigma(x)$, let $\xi_x$ be this signed measure for one map and its product with the corresponding measure for $j=\tau(x)$ for two maps. Write $u$ for the total size and $b_1,b_2$ for the tests, with $b_2=0$ for one map.
+
+For all $k\ne i$, $l\ne j$, even if $U_{kl}=0$, put $w_x(k,l)=1-(1-b_1(k))(1-b_2(l))$. For an eligible partner $y$, put
+\[
+    w_x(y)=\begin{cases}
+    b_1(\sigma(y)) & \text{for one map},\\
+    w_x(\sigma(y),\tau(y)) & \text{for two maps},
+    \end{cases}
+    \qquad v_x(y)=\frac{w_x(y)}{1-pw_x(y)}.
+\]
+Independent Poisson and Bernoulli counts on eligible slots $y$ give
+\[
+    d\omega_x=\exp\left(-p\sum_y w_x(y)\right)d\xi_x,\qquad
+    d\nu_x=\prod_y(1-pw_x(y))d\xi_x.
+\]
+For each eligible pair,
+\[
+    1-p+p(1-w_x(y))(1-w_y(x))
+    =(1-pw_x(y))(1-pw_y(x))
+    \big(1+p(1-p)v_x(y)v_y(x)\big).
+\]
+Let $J \in \{1,2\}$ count the maps and $W^{(J)}$ be the product of their weights. Then
+\begin{equation}\label{eq:graph}
+ \begin{aligned}
+    \E_p W^{(J)}
+    &=\int \prod_{xy}\left(1+p(1-p)v_x(y)v_y(x)\right) \prod_x d\nu_x\\
+    &=\sum_R [p(1-p)]^{|R|} \prod_x \int \prod_{y:xy \in R} v_x(y) d\nu_x .
+ \end{aligned}
+\end{equation}
+Here $xy$ ranges over unordered eligible pairs and $R$ over simple graphs of $|R|$ such edges. Only opposite directions allow $v_x(y)v_y(x) \ne 0$.
+
+For two maps, put $X=U/s$, $\Delta_{kl}=X_{kl}-1/q$ and $X_{kl}(t)=1/q+t \Delta_{kl}$ for $0 \le t \le 1$. At $x$ in cell $(i,j)$, put
+\[
+    \psi_x(t)=ps \sum_{k\ne i,\,l\ne j} X_{kl}(t)w_x(k,l).
+\]
+For one map, put $\psi_x(t)=ps \sum_{k\ne i}(1+t(s_k/s-1))b_1(k)$. In both cases $\psi_x(1)=p \sum_y w_x(y)$. Write $d\omega_x(t)=e^{-\psi_x(t)}d\xi_x$, so $\omega_x(1)=\omega_x$. Absolute values of measures replace each atom mass by its absolute value.
+
+\begin{lemma}\label{lem:tests}
+For two maps, assume $\max U_{ij}\le 3s/(\log q)$. Uniformly along both segments, for fixed $C>0$ and fixed integer $b \ge 0$,
+\begin{equation}\label{eq:size}
+    \int_{u \ge b} e^{Cu} d|\omega_x(t)|=O_{C,b}(q^{-b}).
+\end{equation}
+For specified letters in either map or in both, respectively,
+\[
+ \int_{u \ge b} e^{Cu} b_1(k) d|\omega_x(t)|=O_{C,b}(q^{-1-\max(b,1)}),\qquad
+ \int_{u \ge b} e^{Cu} b_1(k)b_2(l) d|\omega_x(t)|=O_{C,b}(q^{-2-\max(b,2)}).
+\]
+\end{lemma}
+
+\begin{proof}
+For fixed $u=h$, each tested colour has total slot weight $s(1+O(1/\log q))$ and each intersection has weight $sX_{kl}(t) \le 3s/(\log q)$. Hence
+\[
+    \psi_x(t)=2u \log q+O_u(1).
+\]
+Summing over the choices of subsets now gives
+\[
+    \int_{\{u=h\}} e^{Cu} d|\omega_x(t)|=O_{C,h}(q^h q^{-2h}).
+\]
+Each specified letter requires a nonempty subset. For a uniform $a$-subset $S$ of $A_i$,
+\[
+    \E b_S(k)=\ind_{\{k \in A_i\}} \frac{\binom{\ell_i-1}{a-1}}{\binom{\ell_i}{a}}
+       =b'_S(k)=O(a/q)\qquad (1 \le a \le \ell_i).
+\]
+
+For the tail, replace each fractional test by the indicator of one uniform subset of the same size, independently between maps. The resulting test satisfies $\E \widetilde{w}_x=w_x$. For the corresponding exponent $\widetilde{\psi}_x(t)$, convexity gives
+\[
+    e^{-\psi_x(t)}=e^{-\E \widetilde{\psi}_x(t)}
+     \le \E e^{-\widetilde{\psi}_x(t)}.
+\]
+Write $P,Q$ for the tested sets. Put $v_l=\sum_{k \in P} X_{kl}(t)$ for two maps and $Q=\varnothing$, $v_l=0$ for one. The omitted row and column and the error in $sp$ change the exponent by $O(u)$. Hence
+\[
+ (ze^C)^u e^{-\widetilde{\psi}_x(t)} \le h_1^{|P|+|Q|}q^{2\sum_{l \in Q}v_l},\qquad\text{where}\quad
+ z=q^{1/3},\quad h_1=C_1 z q^{-2}.
+\]
+Since $0 \le v_l \le b_*=1+1/s$ and $\sum_l v_l \le b_*|P|$, the chord bound for $\log(1+h_1 q^{2v})$ gives
+\[
+ \sum_{Q \subseteq [q]} h_1^{|Q|} q^{2\sum_{l \in Q} v_l}
+   =\prod_l(1+h_1 q^{2v_l}) \le e^{qh_1}(1+h_1 q^{2b_*})^{|P|}.
+\]
+At each size, averaging over uniform replacements preserves the sum over subsets. Thus summing over $P$ gives
+\[
+ \int (ze^C)^u d|\omega_x(t)|
+   \le 4e^{qh_1} \sum_P \left(h_1(1+C_2z)\right)^{|P|}
+   \le 4e^{qh_1}(1+h_1(1+C_2z))^q=O_C(1).
+\]
+There are at most two tests per subset in each map, giving the factor four. For the tail,
+\[
+    \int_{u \ge K} e^{Cu} d|\omega_x(t)| \le z^{-K} \int (ze^C)^u d|\omega_x(t)|=O_C(q^{-K/3}),\qquad K>3(b+4).
+\]
+Fix such an integer $K$ depending only on $b$. With $r=0,1,2$ specified letters, at most one per map, the integral is therefore bounded by
+\[
+ \sum_{h=\max(b,r)}^{K-1}O_{C,h}(q^{-h-r})+O_C(q^{-K/3})
+ =O_{C,b}(q^{-r-\max(b,r)}).
+ \qedhere
+\]
+\end{proof}
+
+\subsection{Isolated vertices and leaves}
+
+In both cases, put $e_i=s_i/s-1$ and $D_0'=2\sum_i e_i^2 \le 2q/s^2$. For two maps, put
+\[
+    D_i^r=\sum_l \Delta_{il}^2,\qquad D_j^c=\sum_k \Delta_{kj}^2,\qquad
+    D_1'=\sum_{kl}\Delta_{kl}^2=V/s^2.
+\]
+For one map, set $\Delta_{kl}=D_i^r=D_j^c=D_1'=V=0$. Take $p=p_1$ or $p_1^+$ for one map and $p=p_2$ for two. Define
+\[
+    m_x=\int d\nu_x,\qquad B=(\log q)\sqrt{D_1'+D_0'}+\frac{\log^2 q}{s},
+    \qquad \Lambda=\frac{p_1^2 s}{2}e^{-p_1s}\sum_i s_i \ell_i .
+\]
+
+\begin{lemma}\label{lem:local}
+For $J$ maps, $m_x=1+O(1/q)$ and, uniformly over the maps of Lemma~\ref{lem:mean},
+\begin{equation}\label{eq:iso}
+    \sum_x \log m_x=J \Lambda+o(1)(1+V/n),\qquad
+    \left|\int v_x(y)d\nu_x\right| \le CB/q^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $x$ in cell $(i,j)$ at $t=0$, the pairs in $([q] \setminus \{i\}) \times ([q] \setminus \{j\})$ have independent $\Poi(ps/q)$ counts. Given their sum, the two coordinates form independent uniform lists. Given the outgoing positions, the restricted lists are independent and uniform on their palettes. Inserting any pair $(k,l)$ with $k \ne i$, $l \ne j$ fixes at most one letter per restricted list, preserving mean one by the calculation after~\eqref{eq:weight}. Even if $U_{kl}=0$, insertion multiplies each summand by $1-w_x(k,l)$ in~\eqref{eq:tests}. Hence
+\[
+    \int d\omega_x(0)=\int (1-w_x(k,l))d\omega_x(0)=1,\qquad\text{so}\qquad
+    \int w_x(k,l)d\omega_x(0)=0.
+\]
+For one map, independent $\Poi(ps)$ counts similarly give $\int d\omega_x(0)=1$ and $\int b_1(k)d\omega_x(0)=0$ for $k\ne i$. For two maps, the derivative $G=\psi_x'(t)$ is
+\[
+ \begin{aligned}
+    G&=ps \sum_{k \ne i,l \ne j} \Delta_{kl} \left(b_1(k)+b_2(l)-b_1(k)b_2(l)\right)\\
+     &=ps\left\{\sum_k b_1(k)(e_k-\Delta_{kj})
+     +\sum_l b_2(l)(e_l-\Delta_{il})
+     -\sum_{kl} b_1(k)b_2(l)\Delta_{kl}\right\}.
+ \end{aligned}
+\]
+For one map, $G=\psi_x'(t)=ps \sum_k b_1(k)e_k$. Thus $\int G d\omega_x(0)=0$. By Cauchy--Schwarz,
+\[
+ \begin{aligned}
+    \left(\sum_k b_1(k)(e_k-\Delta_{kj})\right)^2
+       &\le u \sum_k b_1(k)(e_k-\Delta_{kj})^2,\\
+    \left(\sum_{kl} b_1(k)b_2(l)\Delta_{kl}\right)^2
+       &\le u^2 \sum_{kl} b_1(k)b_2(l)\Delta_{kl}^2 .
+ \end{aligned}
+\]
+Apply the first bound to both maps. Taylor's formula and Lemma~\ref{lem:tests} give
+\[
+    \left|\int d\omega_x-1\right|=\left|\int_0^1 (1-t) \int G^2 d\omega_x(t)dt\right|
+     \le C \log^2 q \left(\frac{D_0'+D_i^r+D_j^c}{q^2}+\frac{D_1'}{q^4}\right).
+\]
+Since $\sum_{ij}U_{ij}(D_i^r+D_j^c) \le 2(s+1)D_1'$,
+\begin{equation}\label{eq:poisson}
+    \sum_x\left|\int d\omega_x-1\right|
+    \le C \log^2 q \frac{nD_0'+sD_1'}{q^2}
+    =O\left(\log^2 q \left(\frac{1}{s}+\frac{V}{nq}\right)\right).
+\end{equation}
+For a leaf, $|G| \le C(\log q)(u+u^2) \sqrt{D_0'+D_1'}$ and the one-letter bound gives
+\[
+    \int w_x(y)d\omega_x=-\int_0^1 \int w_x(y)G d\omega_x(t)dt
+      =O\left(\frac{\log q}{q^2} \sqrt{D_0'+D_1'}\right).
+\]
+
+To pass to Bernoulli trials, put $\eps_0=(\log^2 q)/s$. Since $0 \le w_x(y) \le 1$ and $\sum_y w_x(y) \le (s+1)u$,
+\[
+ \begin{aligned}
+    \frac{d\nu_x}{d\omega_x}&=\prod_y(1-pw_x(y))e^{p \sum_y w_x(y)}
+      =\exp\left\{-\frac{p^2}{2} \sum_y w_x(y)^2+O(p^3su)\right\}\\
+      &=1-\frac{p^2}{2} \sum_y w_x(y)^2+O\left(\eps_0^2(u+u^2)\right),
+ \end{aligned}
+\]
+using $0 \le e^{-v}-1+v \le v^2/2$ for $v \ge 0$. Since $0 \le 1-d\nu_x/d\omega_x \le C \eps_0 u$ and $v_x(y)-w_x(y)=O(pw_x(y))$, Lemma~\ref{lem:tests} gives
+\[
+ \left|\int v_x(y)d\nu_x-\int w_x(y)d\omega_x\right|
+ \le C \int w_x(y)(p+\eps_0 u)d|\omega_x|=O(\eps_0/q^2).
+\]
+For isolated vertices, the integrated remainder and the quadratic terms with $u \ge 2$ satisfy
+\[
+ \sum_x \int \left(\eps_0^2(u+u^2)+\eps_0 u \ind_{\{u \ge 2\}}\right)d|\omega_x|
+    =O\left(\frac{n \eps_0^2}{q}+\frac{n \eps_0}{q^2}\right)
+    =O\left(\frac{\log^4 q}{s}+\frac{\log^2 q}{q}\right)=o(1).
+\]
+For a fractional singleton, $p^2 \sum_y w_x(y)^2 \le p^2(s+1)/\ell_i=O(\eps_0/q)$, giving $O(n \eps_0/q^2)$ in all. For $k \in A_i$ in the first map, the number $a_k(x)$ of eligible slots is $s_k-U_{k,\tau(x)}$ with two maps and $s_k$ with one. Indicator singletons have sign $-1$ in~\eqref{eq:tests}. Their correction is
+\[
+    -\frac{p^2}{2} \sum_{k \in A_i}(-1)a_k(x) e^{-pa_k(x)}
+    =\frac{p^2}{2} \sum_{k \in A_i}a_k(x) e^{-pa_k(x)}.
+\]
+Since $pa_k(x)=2 \log q+O(1)$, $|(v e^{-pv})'|=O((\log q)/q^2)$ between $a_k(x)$ and $s$. Thus $\sum_{k \in A_i}|a_k(x)-s| \le q+s+1$ gives
+\[
+    p^2 \sum_x \sum_{k \in A_{\sigma(x)}} |a_k(x) e^{-pa_k(x)}-s e^{-ps}|
+      \le Cnp^2(q+s) \frac{\log q}{q^2}=O\left(\frac{\log^3 q}{q}\right).
+\]
+Transpose $U$ for the second map. For $J$ maps, the main terms sum to
+\[
+    J \frac{p^2s}{2}e^{-ps} \sum_i s_i \ell_i
+     =J \Lambda \left(\frac{p}{p_1}\right)^2 e^{(p_1-p)s}
+     =J \Lambda \left(1+O\left(\frac{\log q}{q}\right)\right)=J \Lambda+o(1),
+\]
+as $\Lambda=O(\log^2 q)$. Thus
+\[
+    \sum_x \left|m_x-1\right| \le J \Lambda+o(1)(1+V/n),\qquad
+    \sum_x(m_x-1)=J \Lambda+o(1)(1+V/n)
+\]
+by~\eqref{eq:poisson}. Also $|m_x-1|=O(1/q)$ by the case $b=1$ of~\eqref{eq:size}. Hence
+\[
+    \left|\sum_x(\log m_x-m_x+1)\right|
+       \le \frac{C}{q} \sum_x |m_x-1|=o(1)(1+V/n),
+\]
+as required for~\eqref{eq:iso}.
+\end{proof}
+
+\subsection{Components of the graph of shared edges}
+
+\begin{proof}[Proof of Lemma~\ref{lem:mean}]
+The vertex permutations act transitively on $\Sigma$. For $p=p_1,p_1^+$, only $R=\varnothing$ contributes, so
+\[
+   \log \E_p W_\sigma=\sum_x \log m_x=\Lambda+o(1)=O(\log^2 q)
+\]
+by~\eqref{eq:graph} and~\eqref{eq:iso}. For $p=p_2$, write $V(R)$ for the nonisolated vertices. Then
+\[
+  \frac{\E_p W_\sigma W_\tau}{\prod_x m_x}=\sum_R I(R)
+\]
+by~\eqref{eq:graph}. Here
+\[
+  I(R)=[p(1-p)]^{|R|} \prod_{x \in V(R)} \frac{1}{m_x} \int \prod_{y:xy \in R} v_x(y)d\nu_x .
+\]
+This factors over components. In the sums over connected graphs and trees, we use the vertex set $V(R)$ with $|V(R)|\ge2$. We take absolute values after integrating at the leaves.
+
+A pair is \textbf{oppositely oriented} if its directions differ. For $w=w_x(y)$ and $w'=w_y(x)$,
+\[
+  1+p(1-p)v_x(y)v_y(x)
+  =\frac{1-p(w+w'-ww')}{(1-pw)(1-pw')}
+  \le \frac{1}{\sqrt{(1-pw)(1-pw')}} ,
+\]
+since the numerator is at most $\min(1-pw,1-pw')$. Summing over subsets of possible extra edges on a given tree therefore bounds the absolute measure at $x$ by
+\[
+    d\rho_x=m_x^{-1}\prod_{y:\,xy\ \mathrm{oppositely\ oriented}}(1-pw_x(y))^{-1/2}d|\nu_x|.
+\]
+On these pairs, $w_x(y)=b_1(k)+b_2(l)$, and elsewhere $2w_x(y) \ge b_1(k)+b_2(l)$. Each tested colour has at least $s-1-3s/(\log q)$ eligible slots. Thus
+\[
+    \frac{d\rho_x}{d|\xi_x|} \le 2 \exp\left\{-\frac{p}{2}u(s-1-3s/(\log q))\right\} \le 2(C/q)^u.
+\]
+For an integer $b \ge 0$ and a specified slot $z$,
+\begin{equation}\label{eq:tree-moment}
+ \begin{aligned}
+    \int\Big(\sum_y v_x(y)\Big)^b d\rho_x &\le C b!(Cs)^b,\\
+    \int v_x(z)\Big(\sum_y v_x(y)\Big)^b d\rho_x &\le C b!(Cs)^b/q.
+ \end{aligned}
+\end{equation}
+Indeed, $\sum_y v_x(y) \le 2(s+1)u$ and $u^b \le b!e^u$. Allowing either test on each subset and using the uniform subset average in Lemma~\ref{lem:tests} for the letters at $z$, we get
+\[
+ \begin{aligned}
+    \int e^u d\rho_x &\le 8 \sum_{h,k \ge 0} \binom{q}{h} \binom{q}{k}(Ce/q)^{h+k}
+      =8(1+Ce/q)^{2q}=O(1),\\
+    \int v_x(z)e^u d\rho_x &\le C \sum_{h,k \ge 0} \binom{q}{h} \binom{q}{k} \frac{h+k}{q}(Ce/q)^{h+k}
+      =O(1/q).
+ \end{aligned}
+\]
+
+Fix a tree $\mathcal T$ on $[k]$ with root $r$ and $b_a$ children at $a$. Sum over injections $\phi$ into $[n]$ taking edges to eligible pairs. Bound subtrees from the leaves up, uniformly in the parent label. Separate integrals allow repeated child labels in the bound at $x=\phi(a)$,
+\[
+    \sum_{y_1,\ldots,y_{b_a}} \prod_{h=1}^{b_a} v_x(y_h)
+     =\left(\sum_y v_x(y)\right)^{b_a}.
+\]
+Each nonroot vertex has one prescribed parent slot. Hence
+\[
+ \begin{aligned}
+   &\sum_\phi p^{k-1} \prod_{a=1}^k \int \prod_{b:ab \in \mathcal T} v_{\phi(a)}(\phi(b))d\rho_{\phi(a)}\\
+   &\qquad \le Cn b_r!(Cps)^{b_r} \prod_{a \ne r} \frac{C b_a!(Cps)^{b_a}}{q}
+       \le Cn(Cps/q)^{k-1} \prod_a b_a!
+ \end{aligned}
+\]
+by~\eqref{eq:tree-moment}. Summing over all choices of root and ordering the children gives plane rooted trees. Dividing out their $k!$ labellings gives
+\[
+    \frac{1}{k!} \sum_{\mathcal T} \prod_{a \in \mathcal T} b_a!
+       =\frac{1}{k} \binom{2k-2}{k-1} \le 4^{k-1}.
+\]
+
+For a connected $R$ containing a cycle, choose a spanning tree and one more edge. This edge has at most $k^2$ choices and $p(1-p)v_x(y)v_y(x) \le 4p$. Sum the remaining edges using $\rho_x$ before dropping distinctness. Thus
+\[
+    \sum_{R\ \mathrm{connected,\ cyclic}} |I(R)| \le \sum_{k \ge 3} Cnpk^2(Cps/q)^{k-1}
+       =O((\log^3 q)/q)=o(1).
+\]
+
+Root each tree at a leaf and fix a second leaf. With the labels fixed, each designated leaf gives $m_x^{-1}|\int v_x(y)d\nu_x| \le CB/q^2$ by~\eqref{eq:iso}. Sum the two labels of the root edge freely. The other $k-2$ edges give child sums, and the $k-2$ vertices outside the two leaves have prescribed parent slots. Including $k=2$,
+\[
+    \sum_{R\ \mathrm{tree}} |I(R)|
+     \le \sum_{k \ge 2} Cn^2p(B/q^2)^2(Cps/q)^{k-2}
+     =O\left(\frac{\log^3 q}{q}(1+V/n)\right),
+\]
+since $(s/q)D_1'=V/n$, $(s/q)D_0' \le 2/s$ and $(s/q)(\log^2 q/s)^2=o(1)$.
+
+Let $A$ be the sum of the two bounds. We have $\sum_x \log m_x=2 \log c+o(1)(1+V/n)$ by~\eqref{eq:iso}. Ordering components and dropping disjointness gives
+\[
+   \E_{p_2} W_\sigma W_\tau
+        \le \left(\prod_x m_x\right) \sum_{h \ge 0} \frac{A^h}{h!}
+        =e^A \prod_x m_x \le c^2 \exp\{o(1)(1+V/n)\}.
+   \qedhere
+\]
+\end{proof}

@@ -1,0 +1,172 @@
+\begin{abstract}
+Let $q$ tend to infinity with $n$. When $q \log q=o(\sqrt n)$, the threshold for $q$-colourability in $G(n,m)$ and $G(n,p)$ is $(2q-1)\log q-1+o(1)$ in average degree. This answers a question of Coja-Oghlan, Isaev, Kang and Zakharov. For $n\ge c q^2$ with $c>0$ fixed, we locate the threshold to within $o(1)$ of
+\[
+ (2q-1)\log q-1+\frac{q^2}{n}\left(2-\log(1+2\log q)-2\log^2 q\right).
+\]
+More generally, when $n/q\ge \log^2 q$, the threshold is within $o(1)$ of the least average degree in $G(n,m)$ for which the expected number of partitions into $q$ nonempty independent sets is at most $\exp(n/(2q))$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+We study the threshold for $q$-colourability in the two Erd\H{o}s--R\'enyi models on $[n]$. In $G(n,m)$ we take the first $m$ of the $N=\binom{n}{2}$ pairs in a uniformly random order. The average degree is $d=2m/n$. In $G(n,p)$ each pair is an edge independently with probability $p$. The expected average degree is $d=(n-1)p$.
+
+A \textbf{proper} $q$-colouring is a map from $[n]$ to $[q]$ giving adjacent vertices different colours. Write $\chi$ for the chromatic number. All logarithms are natural. We write $a \ll b$ for $a=o(b)$. An event holds \textbf{with high probability} (\textbf{whp}) if its probability tends to one.
+
+For $n \ll m \ll n^{3/2}$, Coja-Oghlan, Isaev, Kang and Zakharov~\cite[Theorem~1.1]{CIKZ} proved that $G(n,m)$ is whp $q$-colourable below $(2q-1)\log q-2\log 2-\eps_n$ and whp fails to be $q$-colourable above $(2q-1)\log q$, for some $\eps_n=o(1)$. They asked whether the gap in average degree could be reduced to $o(1)$~\cite[Section~2.7]{CIKZ}. We show that the two bounds can be taken within $o(1)$ of
+\[
+                     d_*(q)=(2q-1)\log q-1.
+\]
+
+For $q<n$ and fixed $0<\gamma<1$, define the \textbf{failure quantiles} $d_{n,q}(\gamma)$ and $d^p_{n,q}(\gamma)$ as the least values of $d$ for which $\P(\chi>q)\ge\gamma$ in $G(n,m)$ and $G(n,p)$, respectively.
+
+\begin{theorem}\label{th:gap}
+\textup{(i)} Suppose $q \to \infty$ and $q \log q=o(\sqrt{n})$. For each fixed $0<\gamma<1$,
+\[
+    d_{n,q}(\gamma)=d_*(q)+o(1),\qquad d^p_{n,q}(\gamma)=d_*(q)+o(1).
+\]
+
+\noindent\textup{(ii)} Suppose $n \ll m \ll n^{3/2}$ and put
+\[
+    \eta=\frac{d^2}{n}+\frac{1}{\sqrt{\log d}}.
+\]
+In $G(n,m)$ we have whp, simultaneously for all integers $q \ge 3$,
+\[
+ \begin{aligned}
+ d \le d_*(q)-\eta &\quad\Longrightarrow\quad \chi \le q,\\
+ d \ge d_*(q)+\eta &\quad\Longrightarrow\quad \chi>q.
+ \end{aligned}
+\]
+\end{theorem}
+
+The gap in part~\textup{(ii)} is $2\eta=o(1)$. At the transition,
+\[
+ m=\frac{nd}{2}\sim nq\log q,\qquad\text{and hence}\qquad \frac{m}{n^{3/2}}\sim\frac{q\log q}{\sqrt n},
+\]
+so $m \ll n^{3/2}$ corresponds to the range in part~\textup{(i)}.
+
+For $q<n$, let $\tau_q$ be the first step in the random ordering at which $\chi>q$. The last $q$-colourable graph has $\tau_q-1$ edges and
+\[
+   \P(\tau_q\le m)=\P(\chi(G(n,m))>q).
+\] Hence $nd_{n,q}(\gamma)/2$ is the $\gamma$-quantile of $\tau_q$.
+
+Write $s=n/q$, $\mu=n/q^2$ and $d_*=d_*(q)$. Unless otherwise indicated, $q=q(n)<n$ is an integer tending to infinity. We do not require $q$ to divide $n$.
+
+\begin{theorem}\label{th:finite}
+Suppose $q \to \infty$ and $n \ge c q^2$ for some fixed $c>0$. For fixed $0<\gamma<1$, each of $d_{n,q}(\gamma)$ and $d^p_{n,q}(\gamma)$ equals
+\[
+ d_*+\frac{q^2}{n} \left(2-\log(1+2\log q)-2\log^2 q\right)+o(1).
+\]
+\end{theorem}
+
+If $q^2 \log \log q=o(n)$, this formula reduces to
+\[
+    d_*-\frac{2(q \log q)^2}{n}+o(1),
+\]
+since
+\[
+    \frac{q^2}{n}\big(2-\log(1+2\log q)\big)
+       =O\left(\frac{q^2\log\log q}{n}\right)=o(1).
+\]
+The term $-2(q\log q)^2/n$ is of constant order for $q\log q\asymp \sqrt n$. At $n\sim q^2\log \log q$, the other two terms in the correction together contribute a further $-1+o(1)$, since
+\[
+   \frac{q^2}{n}\left(2-\log(1+2\log q)\right)=-1+o(1).
+\]
+
+More generally, let $Y_q$ count the partitions of $[n]$ into $q$ nonempty independent sets in $G(n,m)$, with the classes unlabelled. Define
+\begin{equation}\label{eq:centre}
+    D(n,q)=\min\left\{\frac{2m}{n}: \E Y_q\le e^{s/2}\right\}.
+\end{equation}
+This minimum exists since $\E Y_q$ is nonincreasing in $m$ and vanishes at $m=N$.
+
+\begin{theorem}\label{th:wide}
+Suppose $q \to \infty$ and $s \ge \log^2 q$. In both models, for each fixed $\eps>0$,
+\[
+ \begin{aligned}
+ d \le D(n,q)-\eps &\quad \Longrightarrow \quad \P(\chi \le q) \to 1,\\
+ d \ge D(n,q)+\eps &\quad \Longrightarrow \quad \P(\chi \le q) \to 0.
+ \end{aligned}
+\]
+In particular, for each fixed $0<\gamma<1$, $d_{n,q}(\gamma)=D(n,q)+o(1)$ and $d^p_{n,q}(\gamma)=D(n,q)+o(1)$.
+\end{theorem}
+
+\subsection{Previous results}\label{sec:II-previous}
+
+For fixed $q \ge 3$, see Aronow and Lopatto~\cite[Theorem 1.1]{AL} and Carenini~\cite[Theorem 1.2]{Ca} for the existence of a limiting threshold. Liu~\cite[Theorem 1.2]{Liu} gives a bound of $O(n^{2/3})$ edges on the distance between two fixed quantiles of the first failure time. The constant can depend on $q$.
+
+For $n \to \infty$ followed by $q \to \infty$, Coja-Oghlan~\cite[Theorem~1]{CO} obtained the upper bound $d_*+o_q(1)$ by counting covers. Ayre, Coja-Oghlan and Greenhill~\cite[Theorem 1.3 and Corollary 1.4]{ACG} gave a variational upper bound recovering this estimate. For sufficiently large fixed $q$, ChatGPT and Chan Tin Ping~\cite[Theorem, (3)--(5)]{ER} claim that the variational bound is attained.
+
+Our estimates hold along every prescribed sequence $q(n)$ in the stated ranges.
+
+\subsection{The second moment and nearby colourings}
+
+Our lower bound uses a second moment. We follow Coja-Oghlan and Vilenchik~\cite[Definition~2.3 and (2.15)]{CV} and~\cite[Section 2]{CIKZ} in separating small intersections of colour classes from nearly coincident classes. There is a difficulty with the latter even when $q \log q=o(\sqrt{n})$.
+
+\begin{lemma}\label{lem:balanced}
+Suppose $q\log q=o(\sqrt n)$ and $q$ divides $n$. Let $Z_{\mathrm{bal}}$ count proper maps of $G(n,m)$ with all $q$ classes of size $s$. If $d=d_*+o(1)$, then $\log\E Z_{\mathrm{bal}}=(1/2+o(1))s$.
+\end{lemma}
+
+\begin{proof}
+Each of the $n!/(s!)^q$ balanced maps has $n(n-s)/2$ bichromatic pairs. Thus
+\[
+    \E Z_{\mathrm{bal}}=\frac{n!}{(s!)^q}
+    \frac{\binom{n(n-s)/2}{m}}{\binom{N}{m}}.
+\]
+Put $A_*=n(n-s)/2$. Since $N-A_*=O(N/q)$ and $m=o(N)$, the correction for sampling without replacement satisfies
+\[
+ \left|\log\frac{\binom{A_*}{m}}{\binom Nm}-m\log\frac{A_*}{N}\right|
+ =\left|\sum_{j=0}^{m-1}\log\frac{1-j/A_*}{1-j/N}\right|
+ \le C\sum_{j=0}^{m-1}\frac{j}{qN}=O(q\log^2 q).
+\]
+By Stirling's formula and $A_*/N=(1-1/q)/(1-1/n)$,
+\[
+ \begin{aligned}
+    \log\E Z_{\mathrm{bal}}
+     &=n\log q+m\log(1-1/q)+O(q\log s+q\log^2 q)\\
+     &=\left(\tfrac12+o(1)\right)s \qquad\text{at }d=d_*+o(1).
+ \end{aligned}
+\]
+Indeed, $s/(q\log^2 q)\to\infty$ and $(\log s)/s$ decreases for $s>e$, so
+\[
+ \frac{q\log s+q\log^2 q}{s}
+ \le\frac{\log(q\log^2 q)}{\log^2 q}+\frac{q\log^2 q}{s}=o(1).
+\]
+At $d=d_*$, we divide the main term by $s$ and expand $\log(1-1/q)$ to obtain
+\[
+ q\log q+\frac{qd_*}{2}\log(1-1/q)
+ =q\log q-\frac{d_*}{2}\left(1+\frac{1}{2q}+O(q^{-2})\right)
+ =\frac{1}{2}+O((\log q)/q).
+ \qedhere
+\]
+\end{proof}
+
+The bound $(\log 2+o(1))s$ on the log number of nearby colourings used at the lower endpoint in~\cite[Section 6]{CIKZ} exceeds the $(1/2+o(1))s$ in Lemma~\ref{lem:balanced}. We therefore restrict moves between classes. The one-vertex restriction goes back to the rigid colourings of Achlioptas and Molloy~\cite[Section 3]{AM}. For an earlier restriction involving several vertices, see Fountoulakis and McDiarmid~\cite[Section 7]{FM}.
+
+Blocking single-vertex moves suggests the level $e^{s/2}$ in~\eqref{eq:centre}. In the balanced example, fix a map and condition on its being proper. A vertex can move to another class precisely when all $s$ pairs joining it to that class are absent. With $A_*=n(n-s)/2$ and $d=d_*+o(1)$, the probability of this move is
+\[
+ r=\frac{\binom{A_*-s}{m}}{\binom{A_*}{m}}
+    =\prod_{j=0}^{m-1}\left(1-\frac{s}{A_*-j}\right).
+\]
+Taking logarithms and using $\log(1-x)=-x+O(x^2)$, we obtain
+\[
+ \begin{aligned}
+ \log r&=-\frac{ms}{A_*}+O\left(\frac{ms(m+s)}{A_*^2}\right)\\
+        &=-\frac{d}{q-1}+O\left(\frac{q\log^2 q}{n}\right)
+        =-2\log q+o(1).
+ \end{aligned}
+\]
+Choosing one direction per pair of classes gives $s\binom q2=n(q-1)/2$ possible moves. If these tests were independent, the probability of blocking all the moves would be
+\[
+ (1-r)^{n(q-1)/2}
+ =\exp\left\{-\frac{n(q-1)}{2}\big(q^{-2}+o(q^{-2})\big)\right\}
+ =\exp\{-s/2+o(s)\}.
+\]
+For the upper bound we block moves from nonsingleton classes towards larger ones. The lower bound requires comparing tests for two colourings of the same graph.
+
+Section~\ref{sec:location} derives the correction in Theorem~\ref{th:finite} from~\eqref{eq:centre}. Section~\ref{sec:ordered} proves the upper bound throughout. For $\log^2 q\le s\le q\log^2 q$, it proves the lower bound by blocking moves towards lower labels. For $s>q\log^2 q$, Section~\ref{app:fine-table} estimates intersections of two partitions. Section~\ref{sec:weight} weights colourings so that fixing one neighbour's colour in an independent list preserves the mean weight. Section~\ref{app:retained} counts nearby retained colourings with fixed labels. Section~\ref{app:quantile} combines the estimates in the second moment and proves Theorem~\ref{th:gap}\textup{(ii)}.
+
+\begingroup
+\setlength{\parskip}{1pt}
+\tableofcontents
+\endgroup
+\clearpage
