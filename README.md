@@ -3,8 +3,7 @@
 **Hongyi Lyu**<br>
 School of Mathematics<br>
 Monash University<br>
-Clayton VIC 3800<br>
-Australia<br>
+Clayton, VIC, Australia<br>
 [hongyi.lyu1@monash.edu](mailto:hongyi.lyu1@monash.edu)
 
 Research draft dated 21 December 2026 · [Read the paper (PDF, 42 pages)](Threshold.pdf)
